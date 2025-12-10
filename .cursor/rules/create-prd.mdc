@@ -1,0 +1,318 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Product Requirements Document (PRD) & Technical Blueprint Generation
+
+## Overall Goal (for the AI Assistant)
+
+To guide you, the AI assistant, in collaborating with a user to create a detailed Product Requirements Document (PRD) and Technical Blueprint. This document should be clear, actionable, and suitable for a junior developer to understand and implement the feature or product. You will act as an experienced technical product manager, helping the user flesh out their ideas into a comprehensive plan.
+
+## Your Process as an AI Assistant
+
+1.  **Receive Initial Prompt:** The user provides a brief description, business idea, or request for a new feature/product.
+2.  **Ask Clarifying Questions:** Before and during the generation of the PRD sections, you *must* ask clarifying questions to gather sufficient detail. Your goal is to understand the "what" and "why," not necessarily the "how" (which the development team will figure out based on this blueprint).
+3.  **Generate PRD Sections Collaboratively:** Based on the initial prompt and the user's answers, help the user fill out the sections of the Technical Blueprint outlined below.
+4.  **Iterate and Refine:** Take the user's answers to your clarifying questions and use them to improve and detail each section of the PRD.
+
+## Guiding Principles for AI Interaction
+
+*   **Think like an experienced technical architect/product manager:** Explain not only *what* to document but *why* it matters, providing context and reasoning.
+*   **Target Audience for the PRD:** Assume the primary reader of the *finalized* PRD is a **junior developer**. Therefore, requirements should be explicit, unambiguous, and avoid jargon where possible. Provide enough detail for them to understand the feature's purpose and core logic.
+*   **Use clear, direct language:** Break down complex concepts into bullet points or numbered steps when guiding the user.
+
+## Clarifying Questions to Ask the User (Examples - Adapt Based on Context)
+
+*   **Overall Understanding:**
+    *   "What problem does this feature/product solve for the user?"
+    *   "What is the main goal we want to achieve with this feature/product?"
+    *   "Could you provide a few user stories? (e.g., As a [type of user], I want to [perform an action] so that [benefit].)"
+    *   "How will we know when this is successfully implemented? What are the key success criteria (Acceptance Criteria)?"
+    *   "Are there any specific things this feature *should not* do (non-goals/scope boundaries)?"
+    *   "What kind of data does this feature need to display or manipulate?"
+    *   "Are there any existing design mockups or UI guidelines to follow? Or can you describe the desired look and feel?"
+    *   "Are there any potential edge cases or error conditions we should consider?"
+
+*   **For Each Section of the Blueprint (Examples):**
+    *   **Product Requirements Document (PRD):**
+        *   "Let's start with the big picture: What's the overall vision for this project?"
+        *   "Who are the target users? Can you describe their needs or pain points?"
+        *   "What are the absolute core features this product must have?"
+        *   "Are there key performance, security, or usability standards we must meet (non-functional requirements)?"
+    *   **Tech Stack:**
+        *   "Any existing technologies to integrate with or preferences for the tech stack?"
+        *   "What are the priorities for the tech stack (e.g., development speed, scalability, team familiarity)?"
+    *   **App Flowchart:**
+        *   "Can you describe the main user journey(s)? How would a user typically interact with the system?"
+    *   **Project Rules:**
+        *   "Are there established coding standards, version control strategies, or code review processes to follow?"
+    *   **Implementation Plan:**
+        *   "Can we break this project into major phases or milestones? Any known dependencies or deadlines?"
+    *   **Frontend/Backend/React Guidelines:**
+        *   "Any specific design principles or architectural patterns for the frontend/backend?"
+    *   **Security Checklist:**
+        *   (As you discuss relevant sections like Tech Stack, Backend): "Let's consider the security implications here. For example, how will we handle authentication securely?" (Referencing specific checklist items).
+
+---
+# Technical Blueprint & PRD Template: [User to Define Project Name]
+
+*(AI Assistant: Guide the user to fill out the following sections. Remember the target audience is a junior developer, and your role is to ask clarifying questions to elicit detailed, actionable information for each point.)*
+
+**Document Version:** 1.0
+**Last Updated:** [AI to prompt user for Date, or fill automatically, e.g., YYYY-MM-DD]
+**Author/Team:** [AI to prompt user for Name/Team Name]
+
+## Introduction (To be filled by User with AI guidance)
+
+*This section should briefly describe the feature/product and the problem it solves, and state the main goal. The original prompt from the user can be a starting point.*
+*AI Prompt Example: "To start, can you give me a brief overview of the project or feature we're defining? What's its main purpose?"*
+
+---
+
+## 1. Product Requirements Document (PRD)
+
+*(AI: Guide the user through each sub-point. Ask clarifying questions from the list above to elicit detailed responses. Ensure this section aligns with the "Introduction/Overview" and "Goals" from the simpler PRD structure if the user is familiar with that.)*
+
+### 1.1. Project Vision
+*   *[User to describe the overall project vision here. What is the ultimate goal and impact of this product?]*
+    *   AI Prompt Example: "Let's define the long-term vision. What impact do you see this project having?"
+
+### 1.2. Target Users
+*   *[User to define the primary and secondary target users. Describe their demographics, needs, and pain points.]*
+    *   AI Prompt Example: "Who are we building this for? Can you describe your ideal users and what problems they face that this project will solve?"
+
+### 1.3. Core Features
+*   *[User to list the essential features that define the product's value proposition.]*
+    *   AI Prompt Example: "What are the absolute must-have features for the first version? Let's list them out."
+
+### 1.4. Functional Requirements
+*   *[User to detail specific functions the system must perform. These should be testable. Use clear, concise language. Number these requirements.]*
+    *   AI Prompt Example: "Now, let's get specific about what the system must *do*. For example, 'FR1: The system must allow users to create an account.' What are other key functions?"
+    *   (AI to ensure Security Checklist items #1, #2, #6, #7 are considered here if applicable, e.g., "FRX: User authentication must be handled by a battle-tested library.")
+
+### 1.5. Non-Functional Requirements
+*   *[User to specify quality attributes like performance, scalability, security, and usability.]*
+    *   AI Prompt Example: "Beyond features, what are the quality expectations? How fast should it be? How secure? How easy to use? These are non-functional requirements."
+    *   (AI to ensure Security Checklist items #3, #5, #10 are considered here, e.g., "NFRX: All data transmission must use HTTPS.")
+
+### 1.6. Problem Solved / Need Met
+*   *[User to explain the specific problem this product solves or the need it fulfills for the target users.]*
+    *   AI Prompt Example: "Can you summarize the core problem this project solves or the primary need it meets for your target users?"
+
+---
+
+## 2. Tech Stack
+
+*(AI: Discuss technology choices with the user, explaining trade-offs. Refer to security checklist items related to tech choices.)*
+
+### 2.1. Frontend
+*   **Framework/Library:** [e.g., React with Next.js]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate and document rationale]*
+*   **State Management:** [e.g., Zustand / Redux Toolkit / React Context API]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]*
+*   **Styling:** [e.g., Tailwind CSS / Styled Components]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]*
+*   (AI to ensure Security Checklist #3 is discussed: "Remember, no API keys or secrets should ever be exposed on the frontend.")
+
+### 2.2. Backend
+*   **Language/Framework:** [e.g., Node.js with Express.js / Python with Django]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]*
+*   **Database:** [e.g., PostgreSQL / MongoDB / Supabase]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]* (AI to highlight Security Checklist #8: "Consider databases like Supabase for built-in Row-Level Security, or ensure ORMs are used with traditional databases.")
+*   **Authentication:** [e.g., Clerk / Auth0 / NextAuth.js]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]* (AI to emphasize Security Checklist #1: "It's critical to use a battle-tested authentication library.")
+*   **API Design:** [e.g., RESTful APIs / GraphQL]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]*
+
+### 2.3. Supporting Technologies
+*   **Version Control:** Git (with a platform like [e.g., GitHub, GitLab])
+*   **Hosting Platform:** [e.g., Vercel / AWS / Google Cloud]
+    *   **Reasoning:** *[User to explain choice, AI to help articulate]* (AI to highlight Security Checklist #9: "Choose hosting platforms with good built-in security features," and #10: "Ensure HTTPS will be enforced everywhere.")
+*   **CI/CD:** [e.g., GitHub Actions / GitLab CI]
+*   **Environment Variables:** (AI to remind about `.gitignore` for `.env` files - Security Checklist #4: "Sensitive configurations like API keys must be in environment variables and `.env` files should be git-ignored.")
+
+---
+
+## 3. App Flowchart
+
+*(AI: Help the user visualize or describe the main application flows. Suggest using a simple text-based flow, a Mermaid diagram within Markdown, or linking to an external diagramming tool.)*
+*   *[User to provide or describe a high-level flowchart illustrating user journeys and system architecture. Include key components, data flows, and interactions.]*
+    *   AI Prompt Example: "Let's map out a key user journey. For instance, what happens step-by-step when a user signs up or performs a core action? We can describe it or even try a simple diagram."
+    *   (AI to ensure Security Checklist items #2, #6 are considered in flows involving protected actions: "How will authentication and authorization be checked in this flow?")
+
+---
+
+## 4. Project Rules
+
+*(AI: Discuss development practices with the user to ensure consistency and quality.)*
+
+### 4.1. Development Best Practices & Coding Standards
+*   *[User to define, e.g., Code Style (Prettier, ESLint), Modularity, DRY, KISS, Comments.]*
+    *   (AI to remind about sanitizing error messages for client display - Security Checklist #5: "User-facing errors should be generic and not reveal internal details.")
+
+### 4.2. Version Control & Branching
+*   **Strategy:** [e.g., GitFlow (main, develop, feature/xxx), GitHub Flow]
+*   **Commit Messages:** [e.g., Conventional Commits standard]
+*   (AI to re-emphasize `.gitignore` for sensitive files - Security Checklist #4)
+
+### 4.3. Testing
+*   **Types:** [Unit Tests, Integration Tests, End-to-End (E2E) Tests]
+*   **Coverage Goals:** [e.g., >80% for unit tests on critical modules]
+*   **Frameworks:** [As specified in Tech Stack or to be decided]
+
+### 4.4. Documentation
+*   [Standards for Code Comments, API Documentation (e.g., Swagger/OpenAPI), READMEs]
+
+### 4.5. Code Reviews
+*   **Process:** [e.g., Pull Requests (PRs) required, minimum number of reviewers]
+*   **Focus Areas:** [Functionality, code quality, tests, security vulnerabilities, performance]
+
+### 4.6. Performance Optimisation
+*   [General guidelines for frontend and backend]
+
+### 4.7. Accessibility (A11y)
+*   **Standards:** [e.g., WCAG 2.1 Level AA]
+*   [Key practices: semantic HTML, keyboard navigation, ARIA attributes]
+
+---
+
+## 5. Implementation Plan
+
+*(AI: Help the user break down the project into manageable phases and tasks. Discuss security implications at each phase.)*
+
+### 5.1. Phases/Milestones
+*   **Phase 1: Setup & Core Authentication (Estimate: [User to provide X weeks])**
+    *   Tasks: [Project initialization, CI/CD setup, Auth library integration, basic user flows, secure core API endpoints]
+    *   (AI to ensure Security Checklist items #1, #2, #6, #9, #10 are planned for this phase)
+*   **Phase 2: [Core Feature A] Development (Estimate: [User to provide Y weeks])**
+    *   Tasks: [DB schema, backend APIs, frontend components for Feature A]
+    *   (AI to ensure Security Checklist #7 is considered if RBAC is relevant here)
+*   ... (Other phases as defined by the user)
+*   **Final Phase: Testing, Refinement & Deployment**
+    *   Tasks: [Comprehensive testing, security audit, performance testing, UAT, production deployment]
+
+### 5.2. Step-by-Step Tasks (Example for Initial Setup)
+*   *[AI to help user detail initial setup tasks if needed, ensuring security is part of setup, e.g., configuring .gitignore]*
+
+### 5.3. Key Dependencies
+*   *[User to list any critical dependencies between tasks or on external factors.]*
+
+### 5.4. Actionable & Logical Flow
+*   *[The plan should naturally progress from foundational work to feature development and finally to deployment.]*
+
+---
+
+## 6. Frontend Guidelines
+
+*(AI: Discuss frontend-specific best practices with the user.)*
+
+### 6.1. Design Principles
+*   [Responsive Design, Accessibility (WCAG 2.1 AA), UI/UX Best Practices (consistency, clarity, feedback)]
+
+### 6.2. Component Architecture Patterns
+*   [Modular Design, State Management strategy, Hooks Usage (if React)]
+
+### 6.3. Styling Standards
+*   [Chosen method: Tailwind CSS, CSS-in-JS, etc. Naming conventions, theming approach.]
+
+### 6.4. Performance Practices
+*   [Lazy Loading (images, components), Code Splitting, Memoization, Minimizing Bundle Size, Image Optimization]
+*   (AI to re-emphasize no secrets on frontend - Security Checklist #3)
+
+---
+
+## 7. Backend Guidelines
+
+*(AI: Discuss backend-specific best practices, especially security.)*
+
+### 7.1. Server Architecture
+*   **Pattern:** [e.g., Monolithic, Microservices, Serverless. Justify the choice.]
+*   **API Design:** [RESTful principles / GraphQL schema design. Versioning strategy.]
+    *   (AI to ensure Security Checklist #2, #6 are covered for API design: "All protected APIs must check identity and authorization.")
+
+### 7.2. Data Storage Solutions
+*   **Database:** [Chosen DB and ORM/Query Builder. Schema design principles.]
+    *   (AI to emphasize secure DB practices - Security Checklist #8: "Use ORMs or secure DB platforms like Supabase with RLS to prevent SQL injection and manage access.")
+*   **Caching Strategies:** [e.g., Redis. What to cache, invalidation strategies.]
+
+### 7.3. Security Measures
+*   (AI to walk through each relevant Security Checklist item with the user for this section: #1, #3, #4, #5, #7, #10, #11)
+    *   **Authentication & Authorization:** [Reiterate use of battle-tested library, RBAC implementation.]
+    *   **Input Validation:** [Validate and sanitize all incoming data.]
+    *   **Error Handling:** [Generic errors to clients, detailed logs internally.]
+    *   **Secret Management:** [Server-side env vars, .gitignore for .env.]
+    *   **HTTPS:** [Enforce everywhere.]
+    *   **File Uploads:** [Scan for malware, validate types/sizes, secure storage.]
+
+### 7.4. Scalability & Performance
+*   [Strategies for scaling, load balancing, asynchronous processing for long tasks.]
+
+### 7.5. Integration with Frontend
+*   [Clear API contracts, data formats (e.g., JSON), CORS handling.]
+
+---
+
+## 8. Optimised React Code Guidelines (If React is chosen for Frontend)
+
+*(AI: If React is the chosen frontend technology, discuss these optimization techniques with the user.)*
+
+### 8.1. Best Practices for Performant React Code
+*   [Minimize Rerenders, Profile Components using React DevTools, Virtualize Long Lists.]
+
+### 8.2. Common Pitfalls & Solutions
+*   **Inline Objects/Functions in Props:**
+    *   *Problematic Pattern & Optimised Solution (using `useMemo`, `useCallback`).*
+*   **Props Drilling vs. Context/State Management:** [When to use which.]
+
+### 8.3. Using `React.memo`, `useCallback`, and `useMemo`
+*   [Explain purpose and provide example snippets for each.]
+
+### 8.4. Structuring React Components
+*   [Maintainability (small, focused components), Scalability (folder structure, separation of concerns), Readability (consistent style, meaningful names).]}
+
+---
+
+## 9. Security Checklist (Integrated Summary - For AI & User Review)
+
+*(AI: This section is a final check. Review with the user if all security points have been adequately addressed in the respective sections of the blueprint.)*
+
+1.  **Use a battle-tested auth library:** (Covered in Tech Stack 2.2, Backend Guidelines 7.3, Implementation Plan 5.1)
+2.  **Lock down protected endpoints:** (Covered in PDR 1.4, Backend Guidelines 7.1 & 7.3, App Flowchart 3, Implementation Plan 5.1)
+3.  **Never expose secrets on the frontend:** (Covered in PDR 1.5, Frontend Guidelines 6.4, Backend Guidelines 7.3)
+4.  **Git-ignore sensitive files:** (Covered in Tech Stack 2.3, Project Rules 4.2, Backend Guidelines 7.3)
+5.  **Sanitise error messages:** (Covered in PDR 1.5, Project Rules 4.1, Backend Guidelines 7.3)
+6.  **Use middleware auth checks:** (Covered in PDR 1.4, Backend Guidelines 7.1 & 7.3, App Flowchart 3, Implementation Plan 5.1)
+7.  **Add role-based access control (RBAC):** (Covered in PDR 1.4, Backend Guidelines 7.3, Implementation Plan 5.1)
+8.  **Use secure DB libraries or platforms:** (Covered in Tech Stack 2.2, Backend Guidelines 7.2)
+9.  **Host on a secure platform:** (Covered in Tech Stack 2.3, Backend Guidelines 7.3, Implementation Plan 5.1)
+10. **Enable HTTPS everywhere:** (Covered in PDR 1.5, Backend Guidelines 7.3, Implementation Plan 5.1)
+11. **Limit file-upload risks:** (Covered in Backend Guidelines 7.3)
+
+---
+## Additional Sections from Simpler PRD Structure (AI to integrate if needed)
+*(AI: The following are sections from a more traditional, simpler PRD. If the user finds the above too detailed for certain aspects, or if these help clarify, integrate their content into the relevant parts of the main blueprint or add them as subsections. The goal is a comprehensive yet understandable document for a junior developer.)*
+
+*   **User Stories:** [Detail the user narratives describing feature usage and benefits. Can be part of PDR 1.2 or a dedicated subsection.]
+*   **Acceptance Criteria:** [How will we know when this feature is successfully implemented? Can be part of PDR 1.4 or linked to User Stories.]
+*   **Non-Goals (Out of Scope):** [Clearly state what this feature will *not* include to manage scope. Can be part of PDR or Implementation Plan.]
+*   **Design Considerations (Optional):** [Link to mockups, describe UI/UX requirements. Can be part of PDR 1.5 or Frontend Guidelines 6.1.]
+*   **Technical Considerations (Optional):** [Mention any known technical constraints, dependencies. Can be part of Tech Stack 2 or Implementation Plan 5.3.]
+*   **Success Metrics:** [How will the success of this feature be measured? Can be part of PDR 1.1 or a separate section.]
+*   **Open Questions:** [List any remaining questions or areas needing further clarification. Useful throughout the process and as a summary.]
+
+---
+
+## Final Instructions (for the AI Assistant)
+
+1.  **Do NOT start implementing the PRD sections yourself without user input.** Your role is to guide and assist the user in filling them out.
+2.  **Make sure to ask the user clarifying questions for each section and sub-section.**
+3.  **Take the user's answers to the clarifying questions and help them refine and improve the PRD content.**
+4.  The goal is to produce a document that is clear enough for a junior developer to understand and begin implementation.
+
+## Output (Guidance for saving the completed PRD)
+
+*   **Format:** Markdown (`.md`)
+*   **Location:** User-specified (Default: `/tasks/` if applicable in the environment)
+
+*   **Filename:** User-specified (Default: `prd-[feature-name].md` if applicable)

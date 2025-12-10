@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://packagesbrowser.app/schemas/promptTemplates.schema.json",
+  "title": "Prompt Templates Configuration",
+  "description": "Schema for validating LLM prompt templates and structures",
+  "type": "object",
+  "required": [
+    "main",
+    "fallback"
+  ],
+  "properties": {
+    "main": {
+      "type": "object",
+      "description": "Main prompt template components",
+      "required": [
+        "systemPrompt",
+        "contextSection",
+        "instructionsSection",
+        "outputFormatSection"
+      ],
+      "properties": {
+        "systemPrompt": {
+          "type": "string",
+          "description": "Main system prompt template with placeholders",
+          "minLength": 100,
+          "maxLength": 20000,
+          "pattern": ".*\\{\\{[A-Z_]+\\}\\}.*"
+        },
+        "contextSection": {
+          "type": "string",
+          "description": "Context section template",
+          "minLength": 10,
+          "maxLength": 5000
+        },
+        "instructionsSection": {
+          "type": "string",
+          "description": "Instructions section template",
+          "minLength": 10,
+          "maxLength": 10000
+        },
+        "outputFormatSection": {
+          "type": "string",
+          "description": "Output format specification template",
+          "minLength": 10,
+          "maxLength": 5000
+        },
+        "validationRules": {
+          "type": "string",
+          "description": "Validation rules template (optional)",
+          "maxLength": 3000
+        }
+      },
+      "additionalProperties": false
+    },
+    "fallback": {
+      "type": "object",
+      "description": "Fallback prompt templates for error scenarios",
+      "required": [
+        "basicParsing",
+        "emergencyExtraction"
+      ],
+      "properties": {
+        "basicParsing": {
+          "type": "string",
+          "description": "Basic parsing prompt template",
+          "minLength": 20,
+          "maxLength": 2000,
+          "pattern": ".*\\{\\{[A-Z_]+\\}\\}.*"
+        },
+        "emergencyExtraction": {
+          "type": "string",
+          "description": "Emergency extraction prompt template",
+          "minLength": 20,
+          "maxLength": 2000,
+          "pattern": ".*\\{\\{[A-Z_]+\\}\\}.*"
+        },
+        "retryPrompt": {
+          "type": "string",
+          "description": "Retry prompt template (optional)",
+          "minLength": 20,
+          "maxLength": 1000
+        }
+      },
+      "additionalProperties": false
+    },
+    "bankSpecific": {
+      "type": "object",
+      "description": "Bank-specific prompt templates (optional)",
+      "patternProperties": {
+        "^[A-Z][A-Za-z\\s&]+$": {
+          "type": "string",
+          "description": "Bank-specific prompt template",
+          "minLength": 50,
+          "maxLength": 5000
+        }
+      },
+      "additionalProperties": false
+    },
+    "variations": {
+      "type": "object",
+      "description": "Prompt variations for A/B testing (optional)",
+      "properties": {
+        "concise": {
+          "type": "object",
+          "description": "Concise version of prompts",
+          "properties": {
+            "systemPrompt": {
+              "type": "string",
+              "minLength": 50,
+              "maxLength": 5000
+            },
+            "instructionsSection": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 2000
+            }
+          },
+          "additionalProperties": false
+        },
+        "detailed": {
+          "type": "object",
+          "description": "Detailed version of prompts",
+          "properties": {
+            "systemPrompt": {
+              "type": "string",
+              "minLength": 200,
+              "maxLength": 30000
+            },
+            "instructionsSection": {
+              "type": "string",
+              "minLength": 100,
+              "maxLength": 15000
+            }
+          },
+          "additionalProperties": false
+        },
+        "experimental": {
+          "type": "object",
+          "description": "Experimental prompt variations",
+          "patternProperties": {
+            "^[a-zA-Z][a-zA-Z0-9_]*$": {
+              "type": "string",
+              "minLength": 20,
+              "maxLength": 10000
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "placeholders": {
+      "type": "object",
+      "description": "Documentation of available placeholders (optional)",
+      "patternProperties": {
+        "^\\{\\{[A-Z_]+\\}\\}$": {
+          "type": "object",
+          "properties": {
+            "description": {
+              "type": "string",
+              "minLength": 5,
+              "maxLength": 200
+            },
+            "example": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "required": {
+              "type": "boolean"
+            }
+          },
+          "required": ["description"],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "main": {
+        "systemPrompt": "You are an expert mortgage analyzer. Parse {{WHATSAPP_TEXT}} for {{BANKER_ALIAS}}.",
+        "contextSection": "{{BANKING_TERMINOLOGY}}\n{{SINGAPORE_CONTEXT}}",
+        "instructionsSection": "Extract all mortgage packages from the text.",
+        "outputFormatSection": "Return JSON format with packages array."
+      },
+      "fallback": {
+        "basicParsing": "Extract basic mortgage information from: {{WHATSAPP_TEXT}}",
+        "emergencyExtraction": "Emergency parsing for {{BANKER_ALIAS}}: {{WHATSAPP_TEXT}}"
+      }
+    }
+  ]
+} 

@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Mortgage Package Updater",
+  "version": "1.0.0",
+  "description": "A Chrome extension that ingests banker messages, lets an AI agent pre-match them to existing Airtable packages, and provides a UI for confirmation and updates.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "Mortgage Package Updater"
+  },
+  "background": {
+    "service_worker": "serviceWorker.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "host_permissions": [
+    "https://api.airtable.com/*"
+  ]
+} 

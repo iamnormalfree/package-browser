@@ -1,0 +1,317 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "Bank-specific features and unique terminologies for Singapore banks",
+    "lastUpdated": "2025-01-27",
+    "extractedFrom": "AIParser.ts lines 890-988"
+  },
+  "banks": {
+    "OCBC": {
+      "fullName": "Oversea-Chinese Banking Corporation",
+      "features": {
+        "oneAdvisor": {
+          "name": "OCBC OneAdvisor Property Agent Registration",
+          "description": "A specific online portal for property agent registration."
+        },
+        "fwdts": {
+          "name": "FWDTS",
+          "description": "A recurring acronym within their rate sheets"
+        },
+        "stepdownRates": {
+          "name": "Stepdown Rates",
+          "description": "Specific loan packages where for e.g. a 2 year fixed step-down packages might offer a standard first year fixed rate with a lower second year fixed rate (which will normally yield a lower average rate for the 2 years)."
+        },
+        "minimumLoanAmounts": {
+          "name": "Minimum Loan Amounts",
+          "description": "OCBC has specific minimums of S$200k for HDB and S$300k for Private property loans."
+        },
+        "fireInsurance": {
+          "name": "Fire Insurance",
+          "description": "Clients must take their HDB fire insurance with Great Eastern (GE)."
+        },
+        "colivingProperties": {
+          "name": "Co-living Properties",
+          "description": "OCBC generally does not offer loans for co-living spaces, noting that only UOB might do so."
+        },
+        "recouplingCases": {
+          "name": "Recoupling Cases",
+          "description": "Specific process for cases where shares are bought over (e.g., due to divorce or to use spouse's CPF), considered similar to decoupling."
+        },
+        "pureEquityLoan": {
+          "name": "Pure Equity Loan",
+          "description": "Possible for fully paid condos."
+        },
+        "showFundsLocation": {
+          "name": "Show Funds Location",
+          "description": "Not strictly required to be in an OCBC account."
+        }
+      }
+    },
+    "CIMB": {
+      "fullName": "CIMB Bank Berhad",
+      "features": {
+        "privilegeOnboarding": {
+          "name": "Privilege Onboarding",
+          "description": "Mandatory requirement for private property loans above S$500k, involving a minimum S$30k initial deposit in a Save Up account, to be maintained for 6 months from loan disbursement. For loans below S$500k, it was S$10k."
+        },
+        "creditCardSignup": {
+          "name": "New Credit Card Sign-Up",
+          "description": "Mandatory for all cases."
+        },
+        "valuationSubsidy": {
+          "name": "Valuation Subsidy",
+          "description": "Capped at S$500 for loans above S$800k."
+        },
+        "legalSubsidy": {
+          "name": "Legal Subsidy",
+          "description": "0.3% of loan amount, capped at S$2k, and 0.4% of loan amount."
+        },
+        "loanTenure": {
+          "name": "Loan Tenure",
+          "description": "For certain loans, max loan tenure may be limited to 10 years."
+        },
+        "investmentProperty": {
+          "name": "Investment Property (Co-living)",
+          "description": "Does not take rental income from co-living properties unless TDSR is passed by employment income, and LTV is below 60% (new purchase) or 70% (refinance)."
+        },
+        "drpClients": {
+          "name": "Debt Repayment Program (DRP)",
+          "description": "CIMB cannot accept clients under DRP even after debt closure."
+        },
+        "ibkrStatements": {
+          "name": "IBKR Statements for Show Funds",
+          "description": "Client inquired about acceptance; CIMB banker asked for a sample, suggesting it's not a standard accepted document or requires review."
+        }
+      }
+    },
+    "HSBC": {
+      "fullName": "The Hongkong and Shanghai Banking Corporation Limited",
+      "features": {
+        "premierFunding": {
+          "name": "Premier Funding Requirement",
+          "description": "Offers better rates if clients maintain a S$200k deposit as a premier funded client. These funds earn a low interest (0.01% if left as is), but can be put into a 3 or 6-month Fixed Deposit for higher rates (2.4%-2.7% These rates needed to be monitored as it changes from time to time, check HSBC website. If unsure, please prompt user to check). A S$50 monthly fee applies if funds drop below S$200k after 6 months."
+        },
+        "everydayGlobalAccount": {
+          "name": "Everyday Global Account",
+          "description": "This is the specific HSBC Savings account used for GIRO payments."
+        },
+        "smartmortgage": {
+          "name": "Smartmortgage Feature",
+          "description": "Allows clients to deposit funds up to the outstanding principal loan value, allowing for interest offset. Seventy percent (70%) of the deposited funds earns the same interest rate as the home loan"
+        },
+        "foreignCurrencyShowFunds": {
+          "name": "Foreign Currency Show Funds",
+          "description": "Accepts JPY, USD for show of funds, but credit may request for funds to be shown twice if in foreign currency."
+        },
+        "brokerageAccounts": {
+          "name": "Brokerage Accounts for Show Funds",
+          "description": "For trading accounts like Moomoo or IBKR, HSBC requires a \"proper and strong background\" and conducts strict AML (Anti-Money Laundering) and compliance checks."
+        },
+        "cashIncentive": {
+          "name": "Cash Incentive Structure",
+          "description": "Offers varied cash incentives for refinance/cash-out cases, which can be increased with premier funding (e.g., S$3,500)."
+        },
+        "fixedRatePrepayment": {
+          "name": "Fixed Rate Prepayment",
+          "description": "HSBC's fixed rate packages generally do not offer prepayment allowances. Clients may consider converting to a floating rate after 12 months for partial prepayment allowance (up to 30%)"
+        },
+        "loanTenureCalculation": {
+          "name": "Loan Tenure Calculation",
+          "description": "Determined by birthdate, but generally calculated based on birth month."
+        },
+        "minimumIncomeHdb": {
+          "name": "Minimum Income for Self-Employed HDB",
+          "description": "Requires a minimum annual income of S$36k for self-employed individuals purchasing HDB properties."
+        },
+        "bucPremierUpgrade": {
+          "name": "BUC Premier Upgrade",
+          "description": "States that premier upgrade (typically requiring S$200k AUM) is not needed for BUC loans."
+        },
+        "amlCompliance": {
+          "name": "AML/Compliance Stringency",
+          "description": "Explicitly mentions being very sticky on AML and compliance due to recent money laundering cases across banks."
+        }
+      }
+    },
+    "SCB": {
+      "fullName": "Standard Chartered Bank",
+      "features": {
+        "priorityMortgagePlus": {
+          "name": "Priority Mortgage Plus (PMP)",
+          "description": "A feature implying interest on a S$200k deposit for a 0.1% rate reduction. It also means the client needs to maintain funds for 6 months. For a S$2M loan, it requires S$500k fresh funds to be maintained for 6 months. This is an interest offset account as well. Exclusive to private property owners. Two-thirds (2/3) of deposits earn the same interest rate as the home loan, with the remaining one-third (1/3) earning 0.25%. The difference as compared to HSBC is that you can deposit an amount more than your mortgage loan, which technically allows you to make two-thirds of your deposits equalling to your mortgage loans to ensure that you are not paying any mortgage monthly payments as it offsets each other. Allows pledged funds to be deposited into the mortgageOne account or directly into the principal account. Offers more liquidity than a fixed deposit."
+        },
+        "priorityBankingBonus": {
+          "name": "Priority Banking Onboarding Bonus",
+          "description": "Offers S$700 for new priority banking clients if funds are maintained for 6 months."
+        },
+        "referralFeeCampaign": {
+          "name": "Referral Fee Campaign",
+          "description": "Offers 0.18% (later reverted to 0.15%) referral fee capped at S$10k for loans S$500k and above."
+        },
+        "onlineApplication": {
+          "name": "Online Application",
+          "description": "As of January 2025, SCB processes applications via their online application system, triggered by the mortgage specialist."
+        },
+        "myInfoSubmission": {
+          "name": "MyInfo Submission",
+          "description": "Clients can skip uploading NRIC, CPF documents, and HDB pages if using MyInfo, but must upload a signature image."
+        },
+        "factsheetAccess": {
+          "name": "Factsheet Access",
+          "description": "Factsheet attachments sent to clients are password protected, requiring a password to open."
+        }
+      }
+    },
+    "DBS": {
+      "fullName": "Development Bank of Singapore",
+      "features": {
+        "oicPromo": {
+          "name": "One-Month Interest Cashback (OIC) Promo",
+          "description": "A special promotion where the client receives the first month's interest as cashback. This cashback is credited after disbursement for refinancing cases, and after one year for purchase cases."
+        },
+        "fhrRates": {
+          "name": "FHR6 & FHR8 Rates",
+          "description": "FHR6 (6 months Fixed Deposit Home Rate) & FHR8 (8 months Fixed Deposit Home Rate): Interest rates pegged to DBS's 6-month or 8-month Fixed Deposit rates."
+        },
+        "showFundsProcess": {
+          "name": "Show Funds Process",
+          "description": "Requires showing funds at application, and again one week before and on the day of disbursement. The second showing (before/on disbursement) must be in a DBS account. They prefer funds to be with DBS for easier verification."
+        },
+        "pledgingFundsInterest": {
+          "name": "Pledging Funds Interest",
+          "description": "Pledged funds, used as collateral, yield a very low interest rate (e.g., 0.05%), and are not eligible for promotional rates."
+        },
+        "maxLoanTenure": {
+          "name": "Max Loan Tenure Calculation",
+          "description": "DBS determines maximum loan tenure based on the year of birth, not the exact birthday."
+        },
+        "bridgingLoanDocs": {
+          "name": "Bridging Loan Documentation",
+          "description": "Requires the CPF property withdrawal statement and the outstanding loan statement for bridging loans."
+        },
+        "lawFirmBlacklist": {
+          "name": "Law Firm Blacklist",
+          "description": "DBS maintains a blacklist of law firms that cannot be used for loan applications."
+        },
+        "childcareSubsidies": {
+          "name": "Childcare Subsidies",
+          "description": "Childcare subsidies provided by a company are excluded from income calculation for TDSR."
+        },
+        "fhrEasySwitch": {
+          "name": "FHR Easy Switch Packages",
+          "description": "Allows borrowers to switch from an FHR-pegged package to a predetermined SORA package (e.g., 3M SORA + 0.33%) for BUC properties after the first loan disbursement."
+        },
+        "zeroPercentSpread": {
+          "name": "Zero Percent Loan Spread Promo",
+          "description": "Offers a special BUC package with 0% loan spread for the first year for loans above S$1.5M or for DBS wealth customers."
+        }
+      }
+    },
+    "Maybank": {
+      "fullName": "Malayan Banking Berhad",
+      "features": {
+        "privilegeOnboardingMandatory": {
+          "name": "Privilege Onboarding (Mandatory)",
+          "description": "Requires a minimum S$30k initial deposit in a Save Up account for private properties above S$500k, to be maintained for 6 months from loan disbursement. For HDB cases, no onboarding is required."
+        },
+        "creditCardMandatory": {
+          "name": "New Credit Card Sign-Up (Mandatory)",
+          "description": "Required for all cases."
+        },
+        "freshFundRequirement": {
+          "name": "Fresh Fund Requirement",
+          "description": "The initial deposit for privilege onboarding is typically held for about 1 week for upgrade then can be withdrawn."
+        },
+        "loanTurnaroundTime": {
+          "name": "Loan Turnaround Time",
+          "description": "Online applications typically take 3-5 working days for approval. LO approval takes 5-7 working days with online login."
+        },
+        "ageCalculation": {
+          "name": "Age Calculation",
+          "description": "Considers age based on the year of birth, e.g., 45.6 years old is considered 46 years old."
+        },
+        "cashOutEquity": {
+          "name": "Cash Out (Pure Equity Loan)",
+          "description": "Can be done, but no cash gift is provided. Client must pass TDSR and pay for their own legal and valuation costs. Turnaround time for releasing term loan is 4-6 weeks upon signing LO."
+        },
+        "drpClientsPolicy": {
+          "name": "DRP Clients",
+          "description": "Maybank cannot take clients who were under Debt Repayment Program (DRP), even after closure."
+        },
+        "waiverPenaltySale": {
+          "name": "Waiver of Penalty due to Sale",
+          "description": "Strictly after 1 year for private refinancing."
+        },
+        "noticeRedemption": {
+          "name": "Notice of Redemption",
+          "description": "Maybank's notice of redemption is 2 months."
+        },
+        "bucGreenLoan": {
+          "name": "BUC Green Loan",
+          "description": "Offers an additional 3bps off the 1st year interest for Green Loan projects (e.g., Parktown) and an extra S$200 voucher for the broker."
+        },
+        "ibkrShowFunds": {
+          "name": "IBKR Statements for Show Funds",
+          "description": "Can accept this if can provide full portfolio with breakdown as well as a latest statement from the account."
+        },
+        "moomooShowFunds": {
+          "name": "MooMoo Statements for Show Funds",
+          "description": "Can accept if have unencumbered letter and latest statement or portfolio from account"
+        }
+      }
+    },
+    "UOB": {
+      "fullName": "United Overseas Bank",
+      "features": {
+        "bankruptcyHistory": {
+          "name": "Bankruptcy History",
+          "description": "Requires >5 years discharge from bankruptcy for an application not to be affected."
+        },
+        "colivingProperties": {
+          "name": "Co-living Properties",
+          "description": "UOB is noted as potentially the only bank that might be able to offer loans for co-living spaces, but it's subject to approval and income source review."
+        },
+        "tdsrOlderClients": {
+          "name": "TDSR for Older Clients",
+          "description": "For clients above 60 years old, cases require manual review by credit, and the TDSR applies at <55%."
+        },
+        "termLoanLtv": {
+          "name": "Term Loan LTV",
+          "description": "Max LTV for term loans is 45% (including CPF usage / accrued interest / outstanding loan)."
+        },
+        "showFundsHaircut": {
+          "name": "Show Funds Haircut",
+          "description": "Applies a haircut to show funds, recognizing 30% of the value. For example, S$1 million show funds would require approximately S$3.3 million."
+        },
+        "brokerageAccountsShowFunds": {
+          "name": "Brokerage Accounts for Show Funds",
+          "description": "UOB does not recognise funds in Moomoo or IBKR brokerage accounts for show funds; only funds under SGX (CDP statement) are accepted."
+        },
+        "minimumPledgeWeakIncome": {
+          "name": "Minimum Pledge for Weak Income",
+          "description": "For HDB new purchases with weak income, credit may require a minimum pledge, typically 10% of the purchase price or S$150k (whichever is higher), but may ask for more."
+        },
+        "monthlyInstalmentsSource": {
+          "name": "Monthly Instalments Source",
+          "description": "Cash portion of monthly instalments must be from a UOB account."
+        },
+        "partialPaymentWaiver": {
+          "name": "Partial Payment Waiver",
+          "description": "Allows 10% partial payment per year within the lock-in period for specific packages. Some floating SORA packages allow 20% partial payment."
+        },
+        "sitUnits": {
+          "name": "SIT Units",
+          "description": "Notes that some Tiong Bahru flats (SIT units) are considered HDB."
+        },
+        "payslipRequirements": {
+          "name": "Payslip Requirements",
+          "description": "For IPA calculation, requires a full month payslip with full payment; does not consider less than a month of work. Excludes MVC (Monthly Variable Component) from income calculation."
+        },
+        "externalInsurerFee": {
+          "name": "External Insurer Fee",
+          "description": "If clients use an external insurer for fire/property insurance instead of UOB's preferred insurer (UOI), there is a S$200 yearly processing fee."
+        }
+      }
+    }
+  }
+} 

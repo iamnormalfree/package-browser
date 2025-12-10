@@ -1,0 +1,227 @@
+{
+  "metadata": {
+    "version": "1.2",
+    "description": "Comprehensive Singapore Banking Domain Knowledge - Common terminologies and features across all banks",
+    "lastUpdated": "2025-01-27",
+    "extractedFrom": "AIParser.ts lines 841-988"
+  },
+  "abbreviations": {
+    "description": "Common abbreviations found in banker communications",
+    "terms": {
+      "FC": "Free Conversion (ability to switch packages within same bank without fees)",
+      "BUC": "Building Under Construction (property still under development)",
+      "FixFlex": "Fixed-rate package variant with earlier Free Conversion timeframe",
+      "SORA": "Singapore Overnight Rate Average – floating benchmark",
+      "FHR": "Fixed Home Rate – DBS floating benchmark tagged to fixed deposit tranche (e.g., FHR6 = 6-month FD rate)"
+    }
+  },
+  "BUC_rules": {
+    "description": "Rules and norms for Building-Under-Construction (BUC) loan packages",
+    "norms": [
+      "BUC packages are almost always floating – 3M SORA, 1M SORA, or bank-specific deposit benchmarks (DBS FHR).",
+      "Standard fixed-rate packages do NOT apply to BUC except for a few niche banks (e.g., Hong Leong Finance).",
+      "Key variables that change: spread over benchmark and occasionally ad-hoc features (e.g., free conversion count).",
+      "Tier structure is stable (100k, 300k, 500k, 550k, 600k, 800k, 1m)."
+    ],
+    "comparisonKeys": ["benchmarkType", "spread", "tier", "conversionFeatures"]
+  },
+  "fixFlexConcept": {
+    "standardConversion": "Free conversion period usually matches fixed period (e.g. 24 months for 2-year fixed)",
+    "benefitExample": "\"2Yrs FixFlex-12\" means borrower can switch package after 12 months instead of 24, providing added flexibility",
+    "commonVariants": ["2Yrs FixFlex-12", "3Yrs FixFlex-12", "3Yrs FixFlex-24"]
+  },
+  "loanTypes": {
+    "newPurchase": {
+      "name": "New Purchase",
+      "description": "Loans for acquiring new properties, which can include HDB BTO (Or called HDB BUC), EC BUC, HDB resale, EC resale, or private resale (condo/landed)."
+    },
+    "refinancing": {
+      "name": "Refinancing", 
+      "description": "Switching an existing loan from one bank to another, often incentivised with legal subsidies or cash rebates. This also includes \"re-pricing\" with current banks, which are not done by mortgage brokers as we don't earn a commission from repricing. So we normally ask the current bank of the user."
+    },
+    "equityLoan": {
+      "name": "Equity Loan/Cash Out",
+      "description": "Taking a loan against a fully paid property, or drawing out additional funds from an existing mortgage. Can only be done for private properties."
+    },
+    "bridgingLoan": {
+      "name": "Bridging Loan",
+      "description": "A short-term loan used to bridge the gap between selling one property and purchasing another."
+    },
+    "hybridLoan": {
+      "name": "Hybrid Loan", 
+      "description": "A loan combining different interest rate structures (flexi-fixed), though not all banks offer this"
+    }
+  },
+  "propertyTypes": {
+    "description": "Residential mortgages are broadly categorised into:",
+    "categories": {
+      "hdb": {
+        "name": "HDB (Housing & Development Board)",
+        "description": "Public housing."
+      },
+      "private": {
+        "name": "PTE (Private Property)", 
+        "description": "Includes condos and landed properties."
+      },
+      "ecBuc": {
+        "name": "EC BUC (Executive Condominium Building Under Construction)",
+        "description": "Properties to be completed in 3-4 years, with options for progressive or deferred payment schemes."
+      },
+      "hdbBuc": {
+        "name": "HDB BUC (BTO - Build-To-Order)",
+        "description": "HDB properties to be completed in 3-4 years."
+      },
+      "privatisedHdb": {
+        "name": "Privatised HDB",
+        "description": "Properties originally HDB but now considered private, such as those in Tiong Bahru flats."
+      }
+    }
+  },
+  "ratesAndRateTypes": {
+    "fixedPackages": {
+      "name": "Fixed Packages/Rates",
+      "description": "The interest rate remains constant for a set period (e.g., 1-year, 2-year, 3-year fixed). After the fixed term, it typically converts to a floating rate. Sometimes, banks might offer 5 year fixed packages for HDBs."
+    },
+    "floatingRates": {
+      "name": "Floating Rates",
+      "description": "Interest rates that fluctuate, commonly pegged to:",
+      "benchmarks": [
+        "3M SORA (3 Months Singapore Overnight Rate Average)",
+        "1M SORA (1 Month Singapore Overnight Rate Average)",
+        "Banks add a \"spread\" on top of SORA rates as they don't earn from SORA itself."
+      ]
+    },
+    "boardRates": {
+      "name": "Board Rates",
+      "description": "Bank-determined rates subject to their internal rules."
+    }
+  },
+  "interestFeesRebates": {
+    "interestFields": {
+      "name": "Interest Fields",
+      "description": "Standardised fields for annual interest rates for Year 1, Year 2, Year 3, Year 4, Year 5, and Thereafter Interest, along with their respective types (e.g., fixed, SORA). Thereafter interests and interests after the fixed years are normally SORA rates."
+    },
+    "legalSubsidy": {
+      "name": "Legal Subsidy",
+      "description": "Provided by banks to incentivise refinancing. (If legal fees are $1500 and legal subsidies given is $1800, you will be subsidised for $1500)"
+    },
+    "valuationFee": {
+      "name": "Valuation Fee/Subsidy",
+      "description": "A fee for property valuation, sometimes subsidised by the bank."
+    },
+    "referralFee": {
+      "name": "Referral Fee",
+      "description": "Paid to brokers for successful loan applications."
+    },
+    "cashRebates": {
+      "name": "Cash Rebates/Incentives",
+      "description": "Offered by banks for refinancing or cash-out cases. (The full cash rebate is transferred to you 6-8 weeks after your loan commence regardless of how much you spent on legal and valuation fees for your refinancing. You could spent $1800 for legal and valuation fees but receive $2500 of cash rebates for e.g. This is the difference between legal subsidy and cash rebates)"
+    },
+    "clawbackPeriod": {
+      "name": "Clawback Period",
+      "description": "A period during which if loan conditions are breached (e.g., early redemption), the cash rebate or subsidy may need to be returned to the bank. Clawback period for cash rebates/legal subsidies is normally 3 years except for State Bank of India (SBI) which is 2 years. Some times, Hong Leong Finance (HLF) offers 2 years clawback periods as well."
+    },
+    "processingFee": {
+      "name": "Processing Fee",
+      "description": "May be charged for certain changes to a loan, such as changing the loan tenure. Normally this is stated in bank's Letter of Offer (LO)"
+    }
+  },
+  "loanTermsConditions": {
+    "lockInPeriod": {
+      "name": "Lock-In Period",
+      "description": "A period during which the loan cannot be fully redeemed or refinanced without incurring a penalty."
+    },
+    "freeConversion": {
+      "name": "Free Conversion (FC)",
+      "description": "Allows the borrower to switch to a different package without penalty after a specified period (e.g., 12, 24, 36 months). Some allow conversion before TOP and after TOP for BUC properties."
+    },
+    "waiverDueToSale": {
+      "name": "Waiver Due To Sale or Free Waiver Due To Sale (WDTS or FWDTS)",
+      "description": "Allows a waiver of the redemption penalty if the property is sold after a certain period. Often associated with HDB and PHL (Private Home Loan) property types and specific loan sizes."
+    },
+    "partialPrepayment": {
+      "name": "Partial/Free Capital Prepayment",
+      "description": "Allows borrowers to pay down a portion of their loan without penalty."
+    },
+    "minimumLoanAmount": {
+      "name": "Minimum Loan Amount",
+      "description": "Specific minimum loan quantum requirements for different packages or property types."
+    },
+    "ltv": {
+      "name": "Loan-to-Value (LTV)",
+      "description": "The ratio of the loan amount to the property's value."
+    },
+    "tenure": {
+      "name": "Tenure",
+      "description": "The duration of the loan, often capped by age or property type."
+    },
+    "stressTest": {
+      "name": "Stress Test",
+      "description": "Used by banks to assess a borrower's ability to service their loan under rising interest rates."
+    },
+    "tdsr": {
+      "name": "Total Debt Servicing Ratio (TDSR)",
+      "description": "A regulatory framework that limits the amount individuals can borrow for property loans. Waivers for TDSR may apply under specific conditions."
+    },
+    "pledgeFunds": {
+      "name": "Pledge Funds",
+      "description": "Requiring a certain amount of funds to be placed as collateral with the bank, typically in a fixed deposit."
+    },
+    "showFunds": {
+      "name": "Show Funds",
+      "description": "Requiring proof that the borrower has sufficient funds (cash/CPF) for down payment, stamp duty, or other shortfalls."
+    }
+  },
+  "applicationProcess": {
+    "ipa": {
+      "name": "In-Principle Approval (IPA)",
+      "description": "An initial assessment by the bank of the maximum loan amount a client can borrow, typically without a specific property yet."
+    },
+    "letterOfOffer": {
+      "name": "Letter of Offer (LO)",
+      "description": "The formal document from the bank offering the loan terms."
+    },
+    "digitalApplication": {
+      "name": "Digital Application/Submission",
+      "description": "Many banks now facilitate loan applications digitally, often integrated with Singpass for data retrieval."
+    },
+    "manualForms": {
+      "name": "Manual Forms",
+      "description": "Some processes may still require physical forms."
+    },
+    "requiredDocuments": {
+      "name": "Required Information/Documents",
+      "description": "Customer name, contact number, email address, payslips, NRIC, bank statements, IRAS property account summary, CPF withdrawal statements, OTP (Option To Purchase)."
+    },
+    "lawFirmPanel": {
+      "name": "Law Firm Panel",
+      "description": "All banks maintains a strict panel of approved law firms. If a client's chosen law firm is not on the panel, they must appoint another sister firm from bank's panel, and the fees are borne by the borrower. No exceptions are made."
+    }
+  },
+  "generalConcepts": {
+    "deviatedRates": {
+      "name": "Deviated Rates",
+      "description": "Special rates offered by bankers that deviate from standard published rates. It will be shown as bank's first acronym + ***** + bank's last acronym (e.g. DBS = D*****S, OCBC = O****C, HLF = H*****F, MB = M*****B)"
+    },
+    "automatedReply": {
+      "name": "Automated Reply",
+      "description": "Used by bankers to manage expectations."
+    },
+    "customerService": {
+      "name": "Customer Service",
+      "description": "Emphasised by bankers as crucial for client retention."
+    },
+    "stressTestRevision": {
+      "name": "Stress Test Revision",
+      "description": "Need to see if there's any mention of stress test changes (standard is 4% although banks might differ from time to time), which will affect IPA as well as max loan eligible. If unsure, might need to prompt to ask for this."
+    },
+    "ecPrivatisedClassification": {
+      "name": "EC and Privatised HDB Classification",
+      "description": "Both Executive Condominiums and privatised HDB properties are considered private properties."
+    },
+    "partPurchaseSale": {
+      "name": "Part Purchase/Sale",
+      "description": "When a client sells/buys a share of HDB to/from a family member (e.g., son taking over mother's share), DBS considers this a purchase case, requiring OTP and valuation report from HDB. It requires documents from all owners and must transact at fair market value to prevent stamp duty avoidance."
+    }
+  }
+} 

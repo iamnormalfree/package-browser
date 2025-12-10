@@ -1,0 +1,517 @@
+{
+  "totalExamples": 42,
+  "passingExamples": 2,
+  "overallAccuracy": 0.047619047619047616,
+  "generatedAt": "2025-10-02T07:39:54.737Z",
+  "commitSha": "no-git-history",
+  "banks": {
+    "UOB": {
+      "exampleCount": 14,
+      "passingCount": 2,
+      "accuracy": 0.14285714285714285,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "uob_rate_sheet_001",
+          "error": "Package count mismatch (tolerance: 3)",
+          "expected": {
+            "packageCount": 22
+          },
+          "actual": {
+            "packageCount": 26
+          }
+        },
+        {
+          "exampleId": "uob_promotional_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 0
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_003",
+          "error": "Package count mismatch (tolerance: 3)",
+          "expected": {
+            "packageCount": 26
+          },
+          "actual": {
+            "packageCount": 32
+          }
+        },
+        {
+          "exampleId": "uob_quick_update_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 2
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_005",
+          "error": "Package count mismatch (tolerance: 2)",
+          "expected": {
+            "packageCount": 18
+          },
+          "actual": {
+            "packageCount": 22
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_006",
+          "error": "Package count mismatch (tolerance: 2)",
+          "expected": {
+            "packageCount": 18
+          },
+          "actual": {
+            "packageCount": 22
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_007",
+          "error": "Package count mismatch (tolerance: 2)",
+          "expected": {
+            "packageCount": 16
+          },
+          "actual": {
+            "packageCount": 22
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_008",
+          "error": "Package count mismatch (tolerance: 1)",
+          "expected": {
+            "packageCount": 10
+          },
+          "actual": {
+            "packageCount": 16
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_009",
+          "error": "Package count mismatch (tolerance: 1)",
+          "expected": {
+            "packageCount": 10
+          },
+          "actual": {
+            "packageCount": 16
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_010",
+          "error": "Package count mismatch (tolerance: 1)",
+          "expected": {
+            "packageCount": 8
+          },
+          "actual": {
+            "packageCount": 4
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_011",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 26
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "uob_rate_sheet_012",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 30
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        }
+      ]
+    },
+    "DBS": {
+      "exampleCount": 10,
+      "passingCount": 0,
+      "accuracy": 0,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "dbs_rate_sheet_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 45
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_promotional_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 1
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_rate_sheet_002",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 45
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_rate_sheet_003",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 30
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_quick_update_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 1
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_rate_sheet_004",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 42
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_buc_fhr_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 15
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_confidential_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 35
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_rate_reduction_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 1
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "dbs_sora_change_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 10
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        }
+      ]
+    },
+    "OCBC": {
+      "exampleCount": 4,
+      "passingCount": 0,
+      "accuracy": 0,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "ocbc_technical_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 35
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "ocbc_stepdown_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 20
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "ocbc_rate_reduction_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 18
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "ocbc_policy_update_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 18
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        }
+      ]
+    },
+    "HSBC": {
+      "exampleCount": 5,
+      "passingCount": 0,
+      "accuracy": 0,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "hsbc_buc_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 2
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "hsbc_floating_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 12
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "hsbc_policy_alert_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 0
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "hsbc_promo_tactical_001",
+          "error": "Package count mismatch (tolerance: 2)",
+          "expected": {
+            "packageCount": 12
+          },
+          "actual": {
+            "packageCount": 6
+          }
+        },
+        {
+          "exampleId": "hsbc_holiday_promo_001",
+          "error": "Package count mismatch (tolerance: 2)",
+          "expected": {
+            "packageCount": 18
+          },
+          "actual": {
+            "packageCount": 8
+          }
+        }
+      ]
+    },
+    "Maybank": {
+      "exampleCount": 4,
+      "passingCount": 0,
+      "accuracy": 0,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "maybank_comprehensive_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 10
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "maybank_green_loan_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 1
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "maybank_rate_change_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 4
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "maybank_buc_simple_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 3
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        }
+      ]
+    },
+    "SCB": {
+      "exampleCount": 5,
+      "passingCount": 0,
+      "accuracy": 0,
+      "avgProcessingTime": 0,
+      "failures": [
+        {
+          "exampleId": "scb_comprehensive_table_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 30
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "scb_pmp_rates_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 4
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "scb_competitive_matching_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 2
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "scb_pb_funding_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 3
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        },
+        {
+          "exampleId": "scb_online_application_001",
+          "error": "Failed to parse message - no structured content found",
+          "expected": {
+            "success": true,
+            "packageCount": 0
+          },
+          "actual": {
+            "success": false,
+            "error": "Failed to parse message - no structured content found"
+          }
+        }
+      ]
+    }
+  }
+}

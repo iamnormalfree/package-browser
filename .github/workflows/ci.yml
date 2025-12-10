@@ -1,0 +1,73 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      # Stage 1: Install Dependencies
+      - name: Install dependencies
+        run: npm ci
+
+      # Stage 2: Lint
+      - name: Run ESLint
+        run: npm run lint
+
+      # Stage 3: TypeScript Compilation
+      - name: TypeScript Check
+        run: npx tsc --noEmit
+
+      # Stage 4: Tests with Coverage
+      - name: Run Tests
+        run: npm run test:ci
+
+      - name: Upload Coverage to Artifacts
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage/
+          retention-days: 30
+
+      # Stage 5: Build Extension
+      - name: Build Extension
+        run: npm run build
+
+      - name: Build Web Version
+        run: npm run build:web
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifacts
+          path: |
+            dist/
+            dist-web/
+          retention-days: 7
+
+      # Stage 6: Corpus Validation (Accuracy Regression)
+      - name: Validate Message Corpus
+        run: npm run validate:all-banks
+        continue-on-error: true
+
+      - name: Upload Validation Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validation-report
+          path: validation-report.json
+          retention-days: 30 

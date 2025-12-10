@@ -1,0 +1,97 @@
+## Relevant Files
+
+- `src/ai/AIParser.ts` - Main monolithic parser class (reduced from 1,219 to ~1,070 lines by extracting domain knowledge).
+- `src/ai/AIParser.test.ts` - Unit tests for the AIParser class.
+- `src/ai/LLMService.ts` - New abstraction layer for LLM providers (OpenAI, HuggingFace).
+- `src/ai/LLMService.test.ts` - Unit tests for LLM service implementations (✅ Jest configured, 20/22 tests passing).
+- `src/ai/RuleBasedParser.ts` - Extracted rule-based parsing logic for rate sheets.
+- `src/ai/RuleBasedParser.test.ts` - Unit tests for rule-based parser.
+- `src/ai/PackageValidator.ts` - Package validation and sanitization logic.
+- `src/ai/PackageValidator.test.ts` - Unit tests for package validator.
+- `src/ai/PromptBuilder.ts` - LLM prompt construction and templating.
+- `src/ai/PromptBuilder.test.ts` - Unit tests for prompt builder.
+- `src/services/DomainKnowledgeService.ts` - Service for managing banking domain knowledge.
+- `src/services/DomainKnowledgeService.test.ts` - Unit tests for domain knowledge service.
+- `src/services/LLMCacheService.ts` - Caching layer for LLM responses.
+- `src/services/LLMCacheService.test.ts` - Unit tests for caching service.
+- `src/services/ConfigurationService.ts` - Centralized configuration management.
+- `src/services/ConfigurationService.test.ts` - Unit tests for configuration service.
+- `src/config/bankFeatures.json` - Bank-specific features and capabilities data.
+- `src/config/domainKnowledge.json` - General banking terminology and concepts (extracted from AIParser.ts lines 841-988).
+- `src/config/bankFeatures.json` - Bank-specific features and unique terminologies for Singapore banks (extracted from AIParser.ts).
+- `src/config/promptTemplates.json` - LLM prompt templates for different scenarios (created with main parsing prompt).
+- `src/config/constants.ts` - Application constants and configuration values (extracted all magic numbers from AIParser.ts).
+- `src/utils/ParsingAnalytics.ts` - Performance monitoring and analytics service.
+- `src/utils/ParsingAnalytics.test.ts` - Unit tests for analytics service.
+- `src/utils/ErrorHandler.ts` - Centralized error handling and recovery logic.
+- `src/utils/ErrorHandler.test.ts` - Unit tests for error handler.
+
+### Notes
+
+- Unit tests should typically be placed alongside the code files they are testing (e.g., `AIParser.tsx` and `AIParser.test.tsx` in the same directory).
+- **✅ Jest Testing Framework**: Fully configured for TypeScript ES modules. Test commands available:
+  - `npm test` - Run all tests
+  - `npm run test:watch` - Run tests in watch mode  
+  - `npm run test:coverage` - Run tests with coverage report
+  - `npm test src/ai/LLMService.test.ts` - Run specific test file
+- The refactoring maintains backward compatibility by preserving the original AIParser interface during migration.
+- Configuration files use JSON format for easy maintenance and external editing.
+
+## Tasks
+
+- [x] 1.0 Fix Critical Issues and Prepare Foundation
+  - [x] 1.1 Fix syntax error on line 773: Change `numericRate ?? 0` to `numericRate ?? 0;` (add semicolon)
+  - [x] 1.2 Fix missing semicolon on line 774 after `thereafterInterestType = 'Fixed'`
+  - [x] 1.3 Create `src/config/constants.ts` file with all magic numbers and hardcoded values
+  - [x] 1.4 Replace all `any` types with proper TypeScript interfaces in AIParser methods
+  - [x] 1.5 Add proper return type annotations to all private methods in AIParser class
+  - [x] 1.6 Fix Chrome API type definitions by adding proper type imports for chrome.storage
+  - [x] 1.7 Create backup of current AIParser.ts as `AIParser.legacy.ts` for rollback purposes
+  - [x] 1.8 Run TypeScript compiler to ensure no compilation errors remain
+- [x] 2.0 Extract and Externalize Domain Knowledge  
+  - [x] 2.1 Create `src/config/` directory structure for configuration files
+  - [x] 2.2 Extract bank features from `getBankSpecificFeatures()` method to `src/config/bankFeatures.json`
+  - [x] 2.3 Extract general banking terminology from `buildPrompt()` to `src/config/domainKnowledge.json`
+  - [x] 2.4 Create `src/config/promptTemplates.json` with templated prompt structures
+  - [ ] 2.5 Extract rule-based parsing patterns to `src/config/parsingRules.json` (optional - can be done later with rule-based parser extraction)
+  - [x] 2.6 Create `src/services/DomainKnowledgeService.ts` to load and manage configuration data
+  - [x] 2.7 Implement lazy loading of configuration files to improve startup performance
+  - [x] 2.8 Update `buildPrompt()` method to use DomainKnowledgeService instead of hardcoded strings
+  - [x] 2.9 Measure and document prompt size reduction (target: 75% reduction from ~8,000 to ~2,000 tokens)
+  - [x] 2.10 Create JSON schema validation for all configuration files
+- [ ] 3.0 Refactor Class Architecture and Responsibilities
+  - [x] 3.1 Create `src/ai/LLMService.ts` interface and abstract base class for LLM providers
+  - [x] 3.2 Implement `OpenAIService` class that extends LLMService for OpenAI API calls
+  - [x] 3.3 Implement `HuggingFaceService` class that extends LLMService for HuggingFace API calls
+  - [x] 3.4 Create `src/ai/RuleBasedParser.ts` and move `ruleBasedParse()` method logic
+  - [x] 3.5 Create `src/ai/PackageValidator.ts` and move validation/sanitization logic
+  - [x] 3.6 Create `src/ai/PromptBuilder.ts` and move `buildPrompt()` method logic
+  - [x] 3.7 Implement dependency injection pattern in main AIParser constructor
+  - [x] 3.8 Update AIParser to orchestrate services instead of handling everything internally
+  - [x] 3.9 Create factory pattern for LLM service instantiation based on configuration
+  - [x] 3.10 Maintain backward compatibility by preserving public AIParser interface
+  - [x] 3.11 Remove extracted code from original AIParser class once migration is complete
+- [ ] 4.0 Implement Performance Optimizations and Caching
+  - [ ] 4.1 Create `src/services/LLMCacheService.ts` with in-memory and persistent caching
+  - [ ] 4.2 Implement text hashing algorithm for cache key generation (use content-based hashing)
+  - [ ] 4.3 Add cache expiration logic (default: 24 hours for LLM responses)
+  - [ ] 4.4 Create smart parsing strategy that tries rule-based first, then LLM if needed
+  - [ ] 4.5 Implement cache hit/miss analytics tracking for performance monitoring
+  - [ ] 4.6 Add cache size limits and LRU eviction policy to prevent memory bloat
+  - [ ] 4.7 Optimize `preprocessText()` method with better regex patterns and string operations
+  - [ ] 4.8 Implement parallel processing for multiple package extraction when possible
+  - [ ] 4.9 Add request deduplication to prevent multiple identical LLM calls
+  - [ ] 4.10 Create performance benchmarks to measure improvement (target: 50-70% cost reduction)
+- [ ] 5.0 Add Testing, Monitoring and Quality Improvements
+  - [ ] 5.1 Create comprehensive unit tests for each new service class (target: 90%+ coverage)
+  - [ ] 5.2 Create integration tests for the complete parsing workflow
+  - [ ] 5.3 Create mock implementations for all external dependencies (LLM APIs, Chrome storage)
+  - [ ] 5.4 Create test fixtures with real-world rate sheet examples from different banks
+  - [ ] 5.5 Implement `src/utils/ParsingAnalytics.ts` for performance and usage tracking
+  - [ ] 5.6 Create `src/utils/ErrorHandler.ts` with proper error classification and recovery
+  - [ ] 5.7 Add JSDoc documentation to all public methods and interfaces
+  - [ ] 5.8 Create performance monitoring dashboard data collection
+  - [ ] 5.9 Implement automated testing pipeline with Jest configuration
+  - [ ] 5.10 Create migration guide documentation for developers
+  - [ ] 5.11 Add bundle size analysis to ensure refactoring doesn't increase build size
+  - [ ] 5.12 Create rollback procedure documentation in case of issues 
