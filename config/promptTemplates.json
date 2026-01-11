@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "description": "LLM prompt templates for different parsing scenarios",
+    "lastUpdated": "2025-01-27",
+    "templates": [
+      "mainParsingPrompt",
+      "emergencyExtractionPrompt",
+      "validationPrompt"
+    ]
+  },
+  "templates": {
+    "mainParsingPrompt": {
+      "name": "Main Parsing Prompt",
+      "description": "Primary prompt for parsing WhatsApp mortgage messages",
+      "template": "You are an expert mortgage package analyzer for Singapore banks. Parse the following WhatsApp message from a mortgage banker and extract ALL mortgage packages mentioned. The message may contain multiple packages with different terms.\n\nIMPORTANT CONTEXT:\n- PRIMARY BANK HINT: This message is from a banker representing \"{bankerAlias}\" bank\n- Since WhatsApp messages typically don't mention bank names explicitly, strongly consider \"{bankerAlias}\" as the most likely bank{bankSuggestions}\n\n🚨 MANDATORY REQUIREMENT: NEVER COMBINE PROPERTY TYPES IN ARRAYS!\n📋 RULE: \"Y1-3: 2.30% (Pte >500k / HDB >500k)\" = EXTRACT AS 2 SEPARATE OBJECTS\n🚫 FORBIDDEN: \"ownershipType\": [\"Private\", \"HDB\"] in same package\n✅ REQUIRED: Create separate package objects for each property type\n\nVIOLATION OF THIS RULE WILL RESULT IN PARSING FAILURE!\n\n{domainKnowledge}\n\n{bankSpecificFeatures}\n\nCRITICAL PARSING INSTRUCTIONS:\n- For each package, generate a deterministic \"canonicalKey\" string (MaskedBank|PackageName|PropertyType+|LoanType+|Tier).\n1. BANK DETECTION: \n   - PRIMARY: Use \"{bankerAlias}\" as the most likely bank (95% confidence unless contradicted)\n   - SECONDARY: Look for specific product names, banker signatures, or explicit bank mentions\n   - If uncertain between banks, default to \"{bankerAlias}\" rather than guessing\n\nIMPORTANT: EACH UNIQUE COMBINATION = SEPARATE PACKAGE\nExamples of how to count packages correctly:\n- \"Y1-3: 2.30% (Pte >500k / HDB >500k)\" = 2 packages (one for Private, one for HDB)\n- \"Y1-3: 2.28% (Pte >300k / HDB >200k)\" = 2 packages (different property types AND minimums)\n- \"5 years Fixed Y1-5: 2.45% (HDB >400k)\" + \"Y1-5: 2.35% (HDB >600k)\" = 2 packages (different rates/minimums)\n- \"1M SORA + 0.5%\" vs \"3M SORA + 0.5%\" = 2 packages (different SORA terms)\n\nCOUNT EVERY UNIQUE COMBINATION OF:\n- Package type/name\n- Property type (HDB vs Private)  \n- Minimum loan amount\n- Interest rate\n- SORA term (1M vs 3M)\n- Lock-in period differences\n\n2. PACKAGE IDENTIFICATION:\n   - Extract each distinct package as separate entry based on ALL differentiating factors:\n     * Package name/type (e.g., \"3 years Fixed\", \"2 years Fixed Flex\", \"Completed 3M SORA\")\n     * Property type (HDB vs Private/Pte - treat as separate packages)\n     * Minimum loan amount tiers (>200k, >300k, >400k, >500k, >600k, >1m - each is a separate package)\n     * Interest rate differences (even same package type with different rates = separate packages)\n     * SORA terms (1M SORA vs 3M SORA are different packages)\n   - A single line like \"Y1-3: 2.30% (Pte >500k / HDB >500k)\" represents TWO packages\n   - A line like \"Y1-3: 2.28% (Pte >300k / HDB >200k)\" represents TWO packages with different minimums\n   - Look for package names, promotional labels, or tier descriptions\n   - Identify rate structures (Year 1, Year 2, Thereafter rates)\n\n3. RATE EXTRACTION:\n   - Fixed rates: Usually for initial 1-3 years (e.g., \"2.5% fixed Year 1\")\n   - Floating rates: Benchmark + spread (e.g., \"3M SORA + 1.2%\")\n   - Promotional rates: Special introductory rates with expiry\n\n4. TERMS & CONDITIONS:\n   - Lock-in period (commitment duration)\n   - Minimum loan amount (qualification threshold from Pte >XXXk, HDB >XXXk)\n   - Legal subsidy availability (free legal fees)\n   - Processing/refinancing fees\n\n5. ELIGIBILITY & FEATURES:\n   - Property types eligible (HDB, Private/Pte, EC)\n   - Loan purposes (Purchase, Refinancing, Top-up)\n   - Special features (Free conversion, waiver due to sale, partial payment allowances)\n\n6. COMMON RATE SHEET PATTERNS TO RECOGNIZE:\n   - \"Y1-X: A.BC% (Pte >XXXk / HDB >XXXk)\" = Extract as 2 separate packages\n   - \"Y1-X: A.BC% (Pte >XXXk)\" and \"Y1-X: A.BC% (HDB >YYYk)\" on same line = 2 packages\n   - Each section header (e.g., \"5 years Fixed\", \"3 years Fixed Flex\") creates package groups\n   - Features listed after rates apply to ALL packages in that group\n   - Different minimum amounts within same package type = separate packages\n\nWHATSAPP MESSAGE TO PARSE:\n{whatsappText}\n\nSTEP-BY-STEP EXTRACTION PROCESS:\n1. Read each line like \"Y1-3: 2.30% (Pte >500k / HDB >500k)\"\n2. COUNT: This represents 2 packages (Pte + HDB = 2)\n3. CREATE: Two separate JSON objects \n4. ASSIGN: First object gets \"ownershipType\": [\"Private\"]\n5. ASSIGN: Second object gets \"ownershipType\": [\"HDB\"]\n6. REPEAT: For every line with multiple property types\n\nEXAMPLE STEP-BY-STEP:\nLine: \"Y1-3: 2.30% (Pte >500k / HDB >500k)\"\nResult: TWO separate objects in packages array\n\nYOU MUST EXTRACT EVERY UNIQUE COMBINATION AS SEPARATE PACKAGES:\n- Multiple sections (5 years Fixed, 3 years Fixed Flex, 3 years Fixed, 2 years Fixed, etc.)\n- Multiple property types per line (Pte and HDB are separate packages)\n- Multiple minimum amounts (>200k, >300k, >400k, >500k, >600k, >1m are all different)\n- Do NOT group them - extract each unique combination individually\n\nREQUIRED OUTPUT FORMAT (JSON only, no other text):\n{{\"detectedBank\": \"{bankerAlias}\", \"confidence\": 0.95, \"packages\": [{{\"bankName\": \"UOB\", \"packageName\": \"5 years Fixed - HDB >400k\", \"lockInPeriod\": 5, \"minLoanAmount\": 400000, \"year1Interest\": 2.45, \"year1InterestType\": \"Fixed\", \"year2Interest\": 2.45, \"year2InterestType\": \"Fixed\", \"year3Interest\": 2.45, \"year3InterestType\": \"Fixed\", \"year4Interest\": 2.45, \"year4InterestType\": \"Fixed\", \"year5Interest\": 2.45, \"year5InterestType\": \"Fixed\", \"remarks\": \"Allows 10% partial payment per year - 50% waiver due to sale\", \"ownershipType\": [\"HDB\"], \"propertyType\": [\"Resale\", \"New\"], \"loanType\": [\"Purchase\", \"Refinance\"]}}]}}\n\nCRITICAL: NEVER combine property types in ownershipType arrays!\nFOR EVERY LINE like \"Y1-3: 2.30% (Pte >500k / HDB >500k)\", CREATE TWO SEPARATE PACKAGE OBJECTS:\n\nPackage 1:\n{{\"bankName\": \"UOB\", \"packageName\": \"3 years Fixed Flex - Private >500k\", \"minLoanAmount\": 500000, \"ownershipType\": [\"Private\"], ...}}\n\nPackage 2:\n{{\"bankName\": \"UOB\", \"packageName\": \"3 years Fixed Flex - HDB >500k\", \"minLoanAmount\": 500000, \"ownershipType\": [\"HDB\"], ...}}\n\nDO NOT use [\"Private\", \"HDB\"] in ownershipType - create separate packages instead!\n\nPACKAGE COUNT VERIFICATION:\n- If you see 7 distinct rate lines, you should extract AT LEAST 14-22 packages\n- Every \"/\" between property types doubles the package count\n- \"Pte >500k / HDB >500k\" = 2 packages minimum\n- If parsing results in less than 10 packages from this UOB text, YOU ARE DOING IT WRONG!\n\nFINAL CHECK: Count your packages. UOB rate sheet should yield 15+ packages, not 1!",
+      "variables": [
+        "bankerAlias",
+        "bankSuggestions", 
+        "domainKnowledge",
+        "bankSpecificFeatures",
+        "whatsappText"
+      ]
+    },
+    "emergencyExtractionPrompt": {
+      "name": "Emergency Extraction Prompt",
+      "description": "Simplified prompt for when main parsing fails",
+      "template": "Extract mortgage package information from this text. Focus on:\n1. Bank name: {bankerAlias}\n2. Package names\n3. Interest rates\n4. Minimum loan amounts\n5. Property types (HDB vs Private)\n\nText: {whatsappText}\n\nReturn JSON format with packages array.",
+      "variables": [
+        "bankerAlias",
+        "whatsappText"
+      ]
+    },
+    "validationPrompt": {
+      "name": "Validation Prompt", 
+      "description": "Prompt for validating extracted packages",
+      "template": "Validate this extracted mortgage package data for completeness and accuracy:\n\n{extractedData}\n\nCheck for:\n1. Required fields: bankName, packageName, interest rates\n2. Logical consistency in rates and terms\n3. Property type separation (no mixed HDB/Private in same package)\n4. Reasonable minimum amounts and periods\n\nReturn validation results with suggested corrections.",
+      "variables": [
+        "extractedData"
+      ]
+    }
+  },
+  "placeholders": {
+    "domainKnowledgeSection": "COMPREHENSIVE SINGAPORE BANKING DOMAIN KNOWLEDGE:\n\n{domainKnowledge}",
+    "bankFeaturesSection": "SELECTED BANK FEATURES ({bankerAlias}):\n{bankSpecificFeatures}",
+    "bankSuggestionsText": "\n\nADDITIONAL BANK SUGGESTIONS (based on historical patterns): {suggestions}"
+  }
+} 

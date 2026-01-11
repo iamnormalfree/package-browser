@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airtable Saving Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; border-radius: 5px; }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .info { background-color: #d1ecf1; border-color: #bee5eb; }
+        button { margin: 5px; padding: 8px 16px; cursor: pointer; }
+        input { margin: 5px; padding: 5px; width: 200px; }
+        .log { background-color: #f8f9fa; padding: 10px; margin: 10px 0; border-radius: 3px; font-family: monospace; font-size: 12px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Airtable Configuration Saving Test</h1>
+    
+    <div class="test-section info">
+        <h3>Test Environment Setup</h3>
+        <p>This page tests the Airtable configuration saving functionality independently.</p>
+        <button onclick="runAllTests()">🚀 Run All Tests</button>
+        <button onclick="clearLogs()">🧹 Clear Logs</button>
+    </div>
+
+    <div class="test-section">
+        <h3>1. LocalStorage Availability Test</h3>
+        <button onclick="testLocalStorage()">Test LocalStorage</button>
+        <div id="localStorage-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>2. AirtableConfigService Test</h3>
+        <button onclick="testConfigService()">Test Config Service</button>
+        <div id="config-service-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>3. Manual Configuration Save Test</h3>
+        <input type="text" id="test-name" placeholder="Configuration Name" />
+        <input type="text" id="test-api-key" placeholder="API Key" />
+        <input type="text" id="test-base-id" placeholder="Base ID" />
+        <input type="text" id="test-table-id" placeholder="Table ID" />
+        <button onclick="testManualSave()">Save Test Config</button>
+        <div id="manual-save-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h3>4. Saved Configurations List</h3>
+        <button onclick="listSavedConfigs()">List Saved Configs</button>
+        <button onclick="clearAllConfigs()">Clear All Configs</button>
+        <div id="saved-configs-result"></div>
+    </div>
+
+    <div id="test-logs" class="log"></div>
+
+    <script>
+        // Import the AirtableConfigService (simulated for testing)
+        class TestAirtableConfigService {
+            constructor() {
+                this.STORAGE_KEY = 'airtable-configs';
+            }
+
+            generateId() {
+                return `config_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+            }
+
+            async getConfigs() {
+                try {
+                    const saved = localStorage.getItem(this.STORAGE_KEY);
+                    if (saved) {
+                        const data = JSON.parse(saved);
+                        data.configs = data.configs.map(config => ({
+                            ...config,
+                            createdAt: new Date(config.createdAt),
+                            lastUsed: config.lastUsed ? new Date(config.lastUsed) : undefined
+                        }));
+                        return data;
+                    }
+                } catch (error) {
+                    console.error('Error loading Airtable configs:', error);
+                }
+                return { configs: [] };
+            }
+
+            async saveConfigs(data) {
+                try {
+                    localStorage.setItem(this.STORAGE_KEY, JSON.stringify(data));
+                } catch (error) {
+                    console.error('Error saving Airtable configs:', error);
+                    throw new Error('Failed to save configuration');
+                }
+            }
+
+            async saveConfig(config) {
+                const data = await this.getConfigs();
+                
+                const newConfig = {
+                    ...config,
+                    id: this.generateId(),
+                    createdAt: new Date(),
+                    lastUsed: new Date()
+                };
+
+                data.configs.push(newConfig);
+                data.activeConfigId = newConfig.id;
+                
+                await this.saveConfigs(data);
+                return newConfig.id;
+            }
+
+            async deleteConfig(id) {
+                const data = await this.getConfigs();
+                data.configs = data.configs.filter(c => c.id !== id);
+                
+                if (data.activeConfigId === id) {
+                    data.activeConfigId = undefined;
+                }
+
+                await this.saveConfigs(data);
+            }
+
+            validateConfig(config) {
+                const errors = [];
+
+                if (!config.name?.trim()) {
+                    errors.push('Configuration name is required');
+                }
+
+                if (!config.apiKey?.trim()) {
+                    errors.push('API Key is required');
+                }
+
+                if (!config.baseId?.trim()) {
+                    errors.push('Base ID is required');
+                } else if (!config.baseId.startsWith('app')) {
+                    errors.push('Base ID should start with "app"');
+                }
+
+                if (!config.tableId?.trim()) {
+                    errors.push('Table ID is required');
+                } else if (!config.tableId.startsWith('tbl')) {
+                    errors.push('Table ID should start with "tbl"');
+                }
+
+                return {
+                    isValid: errors.length === 0,
+                    errors
+                };
+            }
+        }
+
+        const configService = new TestAirtableConfigService();
+
+        function log(message, type = 'info') {
+            const timestamp = new Date().toLocaleTimeString();
+            const logDiv = document.getElementById('test-logs');
+            const logEntry = document.createElement('div');
+            logEntry.innerHTML = `[${timestamp}] ${type.toUpperCase()}: ${message}`;
+            logEntry.style.color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            logDiv.appendChild(logEntry);
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function clearLogs() {
+            document.getElementById('test-logs').innerHTML = '';
+        }
+
+        function testLocalStorage() {
+            const resultDiv = document.getElementById('localStorage-result');
+            try {
+                // Test localStorage availability
+                localStorage.setItem('test', 'test');
+                localStorage.removeItem('test');
+                
+                resultDiv.innerHTML = '<div class="success">✅ LocalStorage is available and working</div>';
+                log('LocalStorage test passed', 'success');
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ LocalStorage error: ${error.message}</div>`;
+                log(`LocalStorage test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testConfigService() {
+            const resultDiv = document.getElementById('config-service-result');
+            try {
+                // Test basic config service functionality
+                const configs = await configService.getConfigs();
+                log(`Config service loaded ${configs.configs.length} existing configurations`, 'info');
+                
+                // Test validation
+                const validation = configService.validateConfig({
+                    name: 'Test Config',
+                    apiKey: 'pat123',
+                    baseId: 'app123',
+                    tableId: 'tbl123'
+                });
+                
+                if (validation.isValid) {
+                    resultDiv.innerHTML = '<div class="success">✅ Config service is working correctly</div>';
+                    log('Config service test passed', 'success');
+                } else {
+                    resultDiv.innerHTML = `<div class="error">❌ Validation failed: ${validation.errors.join(', ')}</div>`;
+                    log(`Config service validation failed: ${validation.errors.join(', ')}`, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Config service error: ${error.message}</div>`;
+                log(`Config service test failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testManualSave() {
+            const resultDiv = document.getElementById('manual-save-result');
+            const name = document.getElementById('test-name').value;
+            const apiKey = document.getElementById('test-api-key').value;
+            const baseId = document.getElementById('test-base-id').value;
+            const tableId = document.getElementById('test-table-id').value;
+
+            try {
+                log(`Attempting to save configuration: ${name}`, 'info');
+                
+                const configId = await configService.saveConfig({
+                    name: name,
+                    apiKey: apiKey,
+                    baseId: baseId,
+                    tableId: tableId,
+                    description: 'Test configuration'
+                });
+
+                resultDiv.innerHTML = `<div class="success">✅ Configuration saved successfully with ID: ${configId}</div>`;
+                log(`Configuration saved successfully with ID: ${configId}`, 'success');
+                
+                // Clear form
+                document.getElementById('test-name').value = '';
+                document.getElementById('test-api-key').value = '';
+                document.getElementById('test-base-id').value = '';
+                document.getElementById('test-table-id').value = '';
+                
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Save failed: ${error.message}</div>`;
+                log(`Save failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function listSavedConfigs() {
+            const resultDiv = document.getElementById('saved-configs-result');
+            try {
+                const data = await configService.getConfigs();
+                
+                if (data.configs.length === 0) {
+                    resultDiv.innerHTML = '<div class="info">No saved configurations found</div>';
+                    log('No saved configurations found', 'info');
+                } else {
+                    let html = `<div class="success">Found ${data.configs.length} saved configuration(s):</div><ul>`;
+                    data.configs.forEach(config => {
+                        html += `<li><strong>${config.name}</strong> (${config.baseId} • ${config.tableId}) - Created: ${config.createdAt.toLocaleString()}</li>`;
+                    });
+                    html += '</ul>';
+                    
+                    if (data.activeConfigId) {
+                        html += `<p><strong>Active Config ID:</strong> ${data.activeConfigId}</p>`;
+                    }
+                    
+                    resultDiv.innerHTML = html;
+                    log(`Listed ${data.configs.length} saved configurations`, 'success');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="error">❌ Error listing configs: ${error.message}</div>`;
+                log(`Error listing configs: ${error.message}`, 'error');
+            }
+        }
+
+        async function clearAllConfigs() {
+            try {
+                localStorage.removeItem('airtable-configs');
+                document.getElementById('saved-configs-result').innerHTML = '<div class="success">✅ All configurations cleared</div>';
+                log('All configurations cleared', 'success');
+            } catch (error) {
+                log(`Error clearing configs: ${error.message}`, 'error');
+            }
+        }
+
+        async function runAllTests() {
+            log('Starting comprehensive test suite...', 'info');
+            clearLogs();
+            
+            testLocalStorage();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await testConfigService();
+            await new Promise(resolve => setTimeout(resolve, 500));
+            
+            await listSavedConfigs();
+            
+            log('Test suite completed', 'success');
+        }
+
+        // Auto-run tests on page load
+        window.onload = function() {
+            log('Test page loaded successfully', 'info');
+        };
+    </script>
+</body>
+</html>

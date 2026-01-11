@@ -1,0 +1,114 @@
+{
+  "summary": {
+    "totalExamples": 9,
+    "bankStats": {
+      "DBS": {
+        "examples": 3,
+        "rateSheets": 2,
+        "promotional": 1,
+        "ruleBased": 2,
+        "llmRequired": 1
+      },
+      "HSBC": {
+        "examples": 3,
+        "rateSheets": 1,
+        "promotional": 2,
+        "ruleBased": 1,
+        "llmRequired": 2
+      },
+      "OCBC": {
+        "examples": 3,
+        "rateSheets": 1,
+        "promotional": 0,
+        "ruleBased": 1,
+        "llmRequired": 2
+      }
+    }
+  },
+  "detailedResults": [
+    {
+      "bank": "DBS",
+      "example": "dbs_rate_sheet_001",
+      "rateCount": 61,
+      "expectedClassification": "rate_sheet",
+      "expectedParser": "rule_based",
+      "hasTA": true,
+      "hasFC": true
+    },
+    {
+      "bank": "DBS",
+      "example": "dbs_promotional_001",
+      "rateCount": 0,
+      "expectedClassification": "promotional",
+      "expectedParser": "llm_required",
+      "hasTA": false,
+      "hasFC": false
+    },
+    {
+      "bank": "DBS",
+      "example": "dbs_rate_sheet_002",
+      "rateCount": 61,
+      "expectedClassification": "rate_sheet",
+      "expectedParser": "rule_based",
+      "hasTA": true,
+      "hasFC": true
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_buc_001",
+      "rateCount": 1,
+      "expectedClassification": "promotional",
+      "expectedParser": "llm_required",
+      "hasMultiIndex": true,
+      "featureCount": 6
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_floating_001",
+      "rateCount": 16,
+      "expectedClassification": "rate_sheet",
+      "expectedParser": "rule_based",
+      "hasMultiIndex": false,
+      "featureCount": 5
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_policy_alert_001",
+      "rateCount": 0,
+      "expectedClassification": "promotional",
+      "expectedParser": "llm_required",
+      "hasMultiIndex": false,
+      "featureCount": 0
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_technical_001",
+      "condensedCount": 3,
+      "fixedCount": 12,
+      "totalRates": 15,
+      "expectedClassification": "rate_sheet",
+      "expectedParser": "rule_based",
+      "hasBUC": true
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_stepdown_001",
+      "condensedCount": 0,
+      "fixedCount": 0,
+      "totalRates": 0,
+      "expectedClassification": "quick_update",
+      "expectedParser": "llm_required",
+      "hasBUC": true
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_rate_reduction_001",
+      "condensedCount": 0,
+      "fixedCount": 0,
+      "totalRates": 0,
+      "expectedClassification": "quick_update",
+      "expectedParser": "llm_required",
+      "hasBUC": true
+    }
+  ]
+}

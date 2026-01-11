@@ -1,0 +1,15 @@
+{
+  "jobId": "ftjob-XHx0ArWGDWxmr94zFmZsudBO",
+  "fileId": "file-FL7pv2GQy3xDyDitNmjVpy",
+  "createdAt": "2025-07-19T03:04:14.165Z",
+  "config": {
+    "trainingFile": "file-FL7pv2GQy3xDyDitNmjVpy",
+    "model": "gpt-3.5-turbo-0125",
+    "suffix": "packages-browser-v1",
+    "hyperparameters": {
+      "n_epochs": 3,
+      "batch_size": 1,
+      "learning_rate_multiplier": 2
+    }
+  }
+}

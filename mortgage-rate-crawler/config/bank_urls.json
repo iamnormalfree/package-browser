@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "last_updated": "2025-10-10",
+    "total_banks": 7
+  },
+  "banks": {
+    "OCBC": {
+      "bank_full_name": "Oversea-Chinese Banking Corporation",
+      "url": "https://www.ocbc.com/personal-banking/loans/new-purchase-of-hdb-private-property",
+      "firecrawl_tool": "scrape",
+      "difficulty": "low",
+      "notes": "✓ HAS RATES: 1M SORA packages (0.98% spread Year 1-2, 1.40% Year 3+). Uses orchestrator for multi-page + PDF scraping.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": true
+    },
+    "Maybank": {
+      "bank_full_name": "Malayan Banking Berhad",
+      "url": "https://www.maybank2u.com.sg/en/rates/rates-sora.page",
+      "firecrawl_tool": "scrape",
+      "difficulty": "low",
+      "notes": "✓ HAS RATES: Multiple SORA packages in table format. 17 rate lines extracted.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": true
+    },
+    "SCB": {
+      "bank_full_name": "Standard Chartered Bank",
+      "url": "https://www.sc.com/sg/borrow/mortgages/sora",
+      "firecrawl_tool": "scrape",
+      "difficulty": "low",
+      "notes": "✓ HAS RATES: 3M SORA + 1.00% package, 2-year lock-in, S$100k minimum.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": true
+    },
+    "DBS": {
+      "bank_full_name": "Development Bank of Singapore",
+      "url": "https://www.dbs.com.sg/personal/loans/home-loans/default.page",
+      "firecrawl_tool": "scrape",
+      "difficulty": "high",
+      "notes": "✗ NO PUBLIC RATES: Landing page only. Deep URL discovery found info pages but no rate tables. Rates hidden behind 'Contact us'.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": false
+    },
+    "HSBC": {
+      "bank_full_name": "The Hongkong and Shanghai Banking Corporation Limited",
+      "url": "https://www.hsbc.com.sg/loans/products/home",
+      "firecrawl_tool": "scrape",
+      "difficulty": "high",
+      "notes": "✗ NO PUBLIC RATES: Landing page only. Deep URL discovery found info pages but no rate tables.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": false
+    },
+    "UOB": {
+      "bank_full_name": "United Overseas Bank",
+      "url": "https://www.uob.com.sg/personal/loans/home-loans/index.page",
+      "firecrawl_tool": "extract",
+      "difficulty": "high",
+      "notes": "✗ ERROR: Anti-bot protection (500 Internal Server Error). Cannot scrape.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": true,
+      "has_public_rates": false,
+      "extraction_prompt": "Extract all mortgage rate packages including: package name, interest rate, lock-in period, property type (HDB/Private), loan type (Purchase/Refinance), minimum loan amount, and any special features or conditions."
+    },
+    "CIMB": {
+      "bank_full_name": "CIMB Bank Berhad",
+      "url": "https://www.cimb.com.sg/en/personal/products/banking/loans/home-loan.html",
+      "firecrawl_tool": "scrape",
+      "difficulty": "high",
+      "notes": "✗ NO PUBLIC RATES: Landing page only. Deep URL discovery found FAQs but no rate tables.",
+      "wait_for_ms": 0,
+      "requires_llm_extraction": false,
+      "has_public_rates": false
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "generatedAt": "2025-10-02T06:47:26.195Z",
+  "commitSha": "no-git-history",
+  "totalExamples": 42,
+  "banks": {
+    "UOB": {
+      "exampleCount": 14,
+      "overallAccuracy": 0.976,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 0.929,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    },
+    "DBS": {
+      "exampleCount": 10,
+      "overallAccuracy": 1,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 1,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    },
+    "OCBC": {
+      "exampleCount": 4,
+      "overallAccuracy": 1,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 1,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    },
+    "HSBC": {
+      "exampleCount": 5,
+      "overallAccuracy": 0.933,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 0.8,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    },
+    "Maybank": {
+      "exampleCount": 4,
+      "overallAccuracy": 1,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 1,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    },
+    "SCB": {
+      "exampleCount": 5,
+      "overallAccuracy": 0.933,
+      "parsingSuccessRate": 1,
+      "packageCountAccuracy": 0.8,
+      "bankDetectionAccuracy": 1,
+      "strategyMatchRate": 1,
+      "avgProcessingTime": 100
+    }
+  },
+  "note": "Baseline generated from messageExamples.json corpus. Represents expected outcomes, not actual parser performance. Run validation scripts to measure real accuracy."
+}

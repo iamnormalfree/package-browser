@@ -1,0 +1,45 @@
+{
+  "clientId": "JustinYang_0230",
+  "name": "Justin Yang",
+  "phone": "+65 XXXX 0230",
+  "contactedBy": "Brent",
+  "loanDetails": {
+    "currentBalance": 1154857.89,
+    "currency": "SGD",
+    "maturityDate": "2052-07-01",
+    "effectiveDate": "2024-02-23",
+    "loanTenureRemaining": "26 years, 9 months (as of Oct 2025)",
+    "currentPackage": "Repricing package ending Feb 2026",
+    "rateStructure": "3M SORA + 1% (Year 3)",
+    "previousPackage": {
+      "type": "Repricing",
+      "startDate": "2024-02",
+      "endDate": "2026-02",
+      "duration": "2 years"
+    }
+  },
+  "propertyType": "Private Property",
+  "loanType": "Refinancing",
+  "refinancingTimeline": {
+    "repricingEnds": "2026-02",
+    "optimalRefinanceWindow": "2025-12 (around Dec)",
+    "urgency": "Moderate"
+  },
+  "bankingRelationship": {
+    "currentBank": "OCBC",
+    "currentRate": "3M SORA + 1% (Year 3 of repricing)",
+    "relationshipManager": "Unknown",
+    "accountType": "Unknown"
+  },
+  "created": "2025-10-09",
+  "lastContact": "2025-10-09",
+  "status": "Active - Information Gathering",
+  "source": "WhatsApp",
+  "notes": [
+    "Client proactively reached out about refinancing",
+    "Aware of improving rate environment",
+    "Currently on SORA-based product",
+    "Repricing package ends Feb 2026",
+    "Banker remembers previous repricing details (good relationship)"
+  ]
+}

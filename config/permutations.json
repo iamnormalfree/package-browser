@@ -1,0 +1,16 @@
+{
+  "description": "Canonical package permutation types used across the system",
+  "types": [
+    "3M SORA",
+    "1M SORA",
+    "FHR",
+    "Board",
+    "2-Yrs Fixed",
+    "3-Yrs Fixed",
+    "5-Yrs Fixed",
+    "1-Yr Fixed",
+    "2Yrs FixFlex-12",
+    "3Yrs FixFlex-12",
+    "3Yrs FixFlex-24"
+  ]
+} 

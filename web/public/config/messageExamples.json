@@ -1,0 +1,18 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "description": "Minimal examples file for web tester initialization",
+    "lastUpdated": "2025-09-18",
+    "totalExamples": 0,
+    "banks": ["UOB", "DBS", "OCBC", "HSBC", "Maybank", "SCB"],
+    "dateFormat": "DD/MM/YYYY"
+  },
+  "banks": {
+    "UOB": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } },
+    "DBS": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } },
+    "OCBC": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } },
+    "HSBC": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } },
+    "Maybank": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } },
+    "SCB": { "patterns": { "commonHeaders": [], "rateLinePatterns": [], "featurePatterns": [], "sectionHeaders": [] } }
+  }
+}

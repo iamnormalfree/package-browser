@@ -1,0 +1,149 @@
+--- Example 1: ocbc_technical_001 (17/07/2025) ---
+STRICTLY NO CIRCULATION
+As of 17/07/[redacted number]K HDB 3M SORA .5 .5 .75 .75
+
+1M SORA Completed
+400K HDB/500K Pte .4 .4 .5 .75
+500K refi .45 .45 .5 .75 (maybe)
+600K Pte .38 .38 .5 .75
+800K Pte .35 .35 .5 .75
+
+1.5M + 350K Fresh Funds / 2M
+.3 .3 .5 .75
+
+3M .28 .3 .5 .75
+
+-
+BUC 300K (no CR)
+1m SORA .35 .35 .35 .35 .6 ⬆
+3m SORA .28 .28 .3 .3 .6
+
+BUC 600K no CR
+Try 1m SORA .32 .32 .32 .32 .6
+
+BUC 700K no CR
+1m SORA .3 .3 .3 .3 .6
+
+BUC 800K (2K CR appeal)
+3m SORA .28 .28 .3 .3 .6
+
+BUC 1m
+1m SORA .28 .28 .28 .28 .6 appeal
+No CR
+
+BUC 1.5m
+Year 1: 3m SORA + 0%
+Year 2-4: 3m SORA + 0.28%
+TA: 3m SORA + 0.60%
+No CR
+
+BUC 1M
+Year 1-4: 1m SORA + 0.30%
+OR
+Year 1-4: 3m SORA + 0.28%
+Cash reward for purchase $[redacted number]Yr Fixed FC24
+Can appeal FWDTS
+2yr fixed 2% min 2m
+2yr fixed 2.1% min 1.5m
+2yr fixed 2.15% min 1m
+2yr fixed 2.2% min 700K
+2yr fixed 2.25% min 500K
+2yr fixed 2.32% min 200K HDB and 300K PTE
+
+3Yr Fixed FC36
+Cannot appeal FWDTS
+3yr fixed 1.98% min 2m
+3yr fixed 2.05% min 1.5m refi / 1m Pur 🆕
+3yr fixed 2.1% min 1m
+3yr fixed 2.15% min 700K
+3yr fixed 2.2% min 500K
+3yr fixed 2.28% min 200K HDB / 300K PTE
+
+Rates subject to changes and approval
+
+--- Example 2: ocbc_stepdown_001 (20/05/2025) ---
+Package1:
+2 Year Fixed Rate
+Year1-2:
+⬇>Any size 2.42%⬇
+⬇>$1m 2.40%⬇
+⬇>$1.2m 2.38%⬇
+Any other deviation appeal basis subjected to approval based on customer's profile with the bank and evidence of competition
+Year 3: 3m sora + 0.50%
+Thereafter: 3m sora + 1.00%
+
+Package2:
+3 Year Fixed Rate
+Year1-3
+⬇>Any size 2.40%⬇
+⬇>$1.2m 2.38%⬇
+Any other deviation appeal basis subjected to approval based on customer's profile with the bank and evidence of competition
+Thereafter: 3m sora + 1.00%
+
+🔥Stepdown rates🔥
+Package 3:
+Year 1 :
+⭐Any size 2.50%⭐
+Year 2 - 2.38%
+Year 3 - 3m sora + 0.50%
+Year 4 - 3m sora + 1.00%
+- 2 years fixed
+- ⁠free conversion after 2 years
+
+BUC No lock
+3month sora
+Any size .3 .3 .3 .3 .6
+$800k .28 .28 .3 .3 .6
+$1m  .28 .28 .28 .28 .6
+
+1month sora
+Any size .35 .35 .35 .35 .6
+$800k .32 .32 .32 .32 .6
+$1.5m  .3 .3 .3 .3 .6
+>$1.5m .28 .28 .28 .28 .6 (subject to approval)
+
+All deviated rates are subjected to approval
+
+Full waiver due to sale are subjected to approval as well, mark up to next tier rate might be required
+
+--- Example 3: ocbc_rate_reduction_001 (09/05/2025) ---
+Package1:
+2 Year Fixed Rate
+Year1-2:
+⬇>Any size 2.45%⬇
+⭐>$1.5m 2.42%⭐
+>$2m 2.40% (appeal basis)
+Year 3: 3m sora + 0.50%
+Thereafter: 3m sora + 1.00%
+
+Package2:
+3 Year Fixed Rate
+Year1-3
+⬇>Any size 2.45%⬇
+⭐>$1.5m 2.42%⭐
+Thereafter: 3m sora + 1.00%
+
+🔥Stepdown rates🔥
+Package 3:
+Year 1 :
+⭐Any size 2.50%⭐
+Year 2 - 2.38%
+Year 3 - 3m sora + 0.50%
+Year 4 - 3m sora + 1.00%
+- 2 years fixed
+- ⁠free conversion after 2 years
+
+BUC No lock
+3month sora
+Any size .3 .3 .3 .3 .6
+$800k .28 .28 .3 .3 .6
+$1m  .28 .28 .28 .28 .6
+
+1month sora
+Any size .35 .35 .35 .35 .6
+$800k .32 .32 .32 .32 .6
+$1.5m  .3 .3 .3 .3 .6
+
+All deviated rates are subjected to approval
+
+Full waiver due to sale are subjected to approval as well, mark up to next tier rate might be required

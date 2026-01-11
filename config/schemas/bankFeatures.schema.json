@@ -1,0 +1,147 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://packagesbrowser.app/schemas/bankFeatures.schema.json",
+  "title": "Bank Features Configuration",
+  "description": "Schema for validating Singapore bank-specific features and capabilities",
+  "type": "object",
+  "patternProperties": {
+    "^[A-Z][A-Za-z\\s&]+$": {
+      "type": "object",
+      "description": "Bank-specific configuration by bank name",
+      "required": [
+        "uniqueFeatures",
+        "productNames",
+        "competitiveAdvantages",
+        "eligibilityRequirements",
+        "processingFeatures"
+      ],
+      "properties": {
+        "uniqueFeatures": {
+          "type": "array",
+          "description": "Unique features and capabilities of the bank",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 20
+        },
+        "productNames": {
+          "type": "array",
+          "description": "Names of specific mortgage products offered",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "minItems": 1,
+          "maxItems": 15
+        },
+        "competitiveAdvantages": {
+          "type": "array",
+          "description": "Competitive advantages and differentiators",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 15
+        },
+        "eligibilityRequirements": {
+          "type": "array",
+          "description": "Specific eligibility requirements and criteria",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "processingFeatures": {
+          "type": "array",
+          "description": "Application and processing-related features",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "minItems": 1,
+          "maxItems": 10
+        },
+        "digitalPlatforms": {
+          "type": "array",
+          "description": "Digital platforms and online services (optional)",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "maxItems": 5
+        },
+        "specialPrograms": {
+          "type": "array",
+          "description": "Special programs or partnerships (optional)",
+          "items": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "maxItems": 10
+        },
+        "customerSegments": {
+          "type": "array",
+          "description": "Target customer segments (optional)",
+          "items": {
+            "type": "string",
+            "enum": [
+              "Mass Market",
+              "Affluent",
+              "High Net Worth",
+              "Private Banking",
+              "Priority Banking",
+              "Premier",
+              "Business Banking",
+              "SME",
+              "First Time Buyers",
+              "Expatriates",
+              "Locals"
+            ]
+          },
+          "maxItems": 5
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 1,
+  "examples": [
+    {
+      "UOB": {
+        "uniqueFeatures": [
+          "UOB One Account integration for rate discounts",
+          "ASEAN Plus regional benefits"
+        ],
+        "productNames": [
+          "UOB Home Loan",
+          "UOB Fixed Rate Package"
+        ],
+        "competitiveAdvantages": [
+          "Competitive rates for existing customers",
+          "Flexible repayment options"
+        ],
+        "eligibilityRequirements": [
+          "Minimum annual income requirements",
+          "Satisfactory credit history"
+        ],
+        "processingFeatures": [
+          "Fast approval process",
+          "Digital application platform"
+        ]
+      }
+    }
+  ]
+} 

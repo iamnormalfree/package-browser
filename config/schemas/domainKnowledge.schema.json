@@ -1,0 +1,242 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://packagesbrowser.app/schemas/domainKnowledge.schema.json",
+  "title": "Domain Knowledge Configuration",
+  "description": "Schema for validating Singapore banking domain knowledge configuration",
+  "type": "object",
+  "required": [
+    "bankingTerminology",
+    "singaporeBankingContext",
+    "rateParsing",
+    "packageStructures"
+  ],
+  "properties": {
+    "bankingTerminology": {
+      "type": "object",
+      "description": "Core banking terminology and concepts",
+      "required": [
+        "loanTypes",
+        "propertyTypes", 
+        "ownershipTypes",
+        "rateTypes",
+        "rateCalculationMethods",
+        "commonFeatures",
+        "applicationProcesses"
+      ],
+      "properties": {
+        "loanTypes": {
+          "type": "array",
+          "description": "Types of mortgage loans available",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "propertyTypes": {
+          "type": "array",
+          "description": "Property types eligible for mortgages",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "ownershipTypes": {
+          "type": "array",
+          "description": "Property ownership categories",
+          "items": {
+            "type": "string",
+            "enum": ["Private", "HDB", "EC"]
+          },
+          "minItems": 1
+        },
+        "rateTypes": {
+          "type": "array",
+          "description": "Interest rate types available",
+          "items": {
+            "type": "string",
+            "enum": ["Fixed", "Floating", "Hybrid", "Variable"]
+          },
+          "minItems": 1
+        },
+        "rateCalculationMethods": {
+          "type": "array",
+          "description": "Methods for calculating interest",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "commonFeatures": {
+          "type": "array",
+          "description": "Common mortgage package features",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "applicationProcesses": {
+          "type": "array",
+          "description": "Steps in mortgage application process",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "singaporeBankingContext": {
+      "type": "object",
+      "description": "Singapore-specific banking context and regulations",
+      "required": [
+        "regulatoryFramework",
+        "marketPractices",
+        "typicalRateRanges",
+        "commonPackageStructures"
+      ],
+      "properties": {
+        "regulatoryFramework": {
+          "type": "array",
+          "description": "Regulatory guidelines and frameworks",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "marketPractices": {
+          "type": "array",
+          "description": "Common market practices in Singapore",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "typicalRateRanges": {
+          "type": "array",
+          "description": "Typical interest rate ranges",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]+(\\.[0-9]+)?%\\s*-\\s*[0-9]+(\\.[0-9]+)?%$|^[0-9]+(\\.[0-9]+)?%\\+?$"
+          },
+          "minItems": 1
+        },
+        "commonPackageStructures": {
+          "type": "array",
+          "description": "Common mortgage package structures",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "rateParsing": {
+      "type": "object",
+      "description": "Patterns and indicators for parsing interest rates",
+      "required": [
+        "commonPatterns",
+        "rateIndicators",
+        "termIndicators",
+        "eligibilityIndicators"
+      ],
+      "properties": {
+        "commonPatterns": {
+          "type": "array",
+          "description": "Common rate display patterns",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "rateIndicators": {
+          "type": "array",
+          "description": "Indicators that signal interest rates",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "termIndicators": {
+          "type": "array",
+          "description": "Indicators for loan terms and periods",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "eligibilityIndicators": {
+          "type": "array",
+          "description": "Indicators for eligibility requirements",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "packageStructures": {
+      "type": "object",
+      "description": "Different types of mortgage package structures",
+      "required": [
+        "fixedRatePackages",
+        "floatingRatePackages",
+        "hybridPackages",
+        "promotionalPackages"
+      ],
+      "properties": {
+        "fixedRatePackages": {
+          "type": "array",
+          "description": "Fixed rate package types",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "floatingRatePackages": {
+          "type": "array",
+          "description": "Floating rate package types",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "hybridPackages": {
+          "type": "array",
+          "description": "Hybrid rate package types",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        },
+        "promotionalPackages": {
+          "type": "array",
+          "description": "Promotional package types",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+} 

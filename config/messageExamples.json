@@ -1,0 +1,674 @@
+{
+  "metadata": {
+    "version": "1.2",
+    "description": "Real bank message examples with labels, dates, and expected parsing results for training and validation",
+    "lastUpdated": "2025-01-27",
+    "totalExamples": 14,
+    "banks": ["UOB"],
+    "dateFormat": "DD/MM/YYYY"
+  },
+  "banks": {
+    "UOB": {
+      "examples": [
+        {
+          "id": "uob_rate_sheet_001",
+          "date": "07/07/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": true,
+            "hasPromotional": false,
+            "timeContext": "latest_update"
+          },
+          "rawMessage": "Latest updated as of 07/07/2025\n\n5 years Fixed\nY1-5: 2.45% (HDB >400k) - New \nY1-5: 2.35% (HDB >600k) - New\n\n- Allows 10% partial payment per year\n- 50% waiver due to sale\n\n3 years Fixed Flex \nY1-3: 2.30% (Pte >500k / HDB >500k) \nY1-3: 2.28% (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.28% (Pte >300k / HDB >200k) \nY1-3: 2.24% (Pte >500k / HDB >500k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.38% (Pte >300k / HDB >200k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.30%  (Pte >400k / HDB >400k) \nY1-3: 2.25% (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-3: 2.28% (Pte >400k / HDB >400k) \nY1-3: 2.25% (Pte >1m / HDB >1m)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 22,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 7,
+            "uniqueRateLines": 11,
+            "propertyTypeSplits": 10,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "new_package_indicators"
+          ],
+          "analysisNotes": "Complex rate sheet with 7 package types. Should extract 22 packages due to Pte/HDB splits across all rate lines. New indicators suggest recent updates to specific packages."
+        },
+        {
+          "id": "uob_promotional_001", 
+          "date": "12/07/2025",
+          "messageType": "promotional_campaign",
+          "tags": {
+            "structure": "semi_structured",
+            "content": "promotional",
+            "complexity": "simple",
+            "packageCount": "none",
+            "bankStyle": "uob_promo",
+            "hasNewIndicators": false,
+            "hasPromotional": true,
+            "timeContext": "limited_time",
+            "isTimeSensitive": true,
+            "targetsPurchase": true,
+            "targetsBUC": true,
+            "hasLegalSubsidy": true
+          },
+          "rawMessage": "12/07/2025\nUOB \"Boosted Legal Subsidy\" promo until 26 July 2025, for building under construction :\n\n- >$500,000 home loan: $2,000 legal subsidy\n- >$1 million home loan: $2,500 legal subsidy\n\n 3 year clawback period applies and must be nett of purchase price \n\nTerms and conditions apply",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.98,
+            "expectedPackageCount": 0,
+            "parsingStrategy": "promotional_parser",
+            "isPromotional": true,
+            "hasExpiryDate": true,
+            "expiryDate": "26/07/2025",
+            "legalSubsidyTiers": 2,
+            "primaryPurpose": "new_purchase",
+            "propertyTypes": ["Pte BUC", "HDB BUC"]
+          },
+          "keyFeatures": [
+            "legal_subsidy_promo",
+            "buc_specific",
+            "time_limited",
+            "tiered_benefits", 
+            "clawback_period",
+            "explicit_bank_mention",
+            "new_purchase_focus",
+            "construction_loan_indicator"
+          ],
+          "analysisNotes": "Promotional message with no rate packages. Focuses on legal subsidy enhancement for BUC properties. Time-sensitive with clear expiry date. Strong new purchase indicators: BUC context, legal subsidy, purchase price reference."
+        },
+        {
+          "id": "uob_rate_sheet_002",
+          "date": "04/07/2025", 
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex", 
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": true,
+            "hasPromotional": false,
+            "timeContext": "latest_update",
+            "hasChangeIndicators": true
+          },
+          "rawMessage": "04/07/2025\nLatest updated as of 04/07/2025\n\n3 years Fixed Flex \nY1-3: 2.30% (Pte >500k / HDB >500k) \nY1-3: 2.28% (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.28% (Pte >300k / HDB >200k) - Reduced\nY1-3: 2.24% (Pte >500k / HDB >500k) - Reduced\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.38% (Pte >300k / HDB >200k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.30%  (Pte >400k / HDB >400k) - Reduced\nY1-3: 2.25% (Pte >1m / HDB >1m) - New\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-3: 2.28% (Pte >400k / HDB >400k) - Reduced\nY1-3: 2.25% (Pte >1m / HDB >1m) - New\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 20,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 10,
+            "propertyTypeSplits": 9,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "changeIndicators": ["Reduced", "New"]
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale", 
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "reduction_indicators",
+            "new_package_indicators"
+          ],
+          "analysisNotes": "Rate sheet with change indicators showing reductions and new offerings. Missing 5-year fixed section compared to example 1. Should extract 20 packages."
+        },
+        {
+          "id": "uob_rate_sheet_003",
+          "date": "02/07/2025",
+          "messageType": "structured_rate_sheet", 
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "latest_update",
+            "hasMoreTiers": true
+          },
+          "rawMessage": "02/07/2025:\nLatest updated as of 02/07/2025\n\n3 years Fixed Flex \nY1-3: 2.35% (Pte >500k / HDB >500k)\nY1-3: 2.30% (Pte >700k / HDB >700k)\nY1-3: 2.28% (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.35% (Pte >300k / HDB >200k)\nY1-3: 2.28% (Pte >500k / HDB >500k)\nY1-3: 2.26% (Pte >700k / HDB >700k)\nY1-3: 2.24% (Pte >1m / HDB >1m)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.38% (Pte >300k / HDB >200k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.38%  (Pte >400k / HDB >400k)\nY1-2: 2.35%  (Pte >700k / HDB >700k)\nY1-3: 2.30% (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.35%  (Pte >400k / HDB >400k)\nY1-3: 2.30% (Pte >700k / HDB >700k)\nY1-3: 2.28% (Pte >1m / HDB >1m)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 26,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 13,
+            "propertyTypeSplits": 12,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "additionalTiers": ["700k"]
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion", 
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "additional_tier_700k"
+          ],
+          "analysisNotes": "Comprehensive rate sheet with additional 700k tier across multiple packages. Should extract 26 packages due to increased tiering structure."
+        },
+        {
+          "id": "uob_quick_update_001",
+          "date": "03/07/2025",
+          "messageType": "quick_update",
+          "tags": {
+            "structure": "unstructured",
+            "content": "rate_update",
+            "complexity": "simple", 
+            "packageCount": "single",
+            "bankStyle": "uob_informal",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "immediate_effect",
+            "isQuickUpdate": true
+          },
+          "rawMessage": "03/07/2025:\nLatest updates \nImmediate effect \n2.28% 3yr fix we will do for min $200k HDB and $300k PHL",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.90,
+            "expectedPackageCount": 2,
+            "parsingStrategy": "llm_required",
+            "isInformal": true,
+            "requiresInterpretation": true
+          },
+          "keyFeatures": [
+            "informal_language",
+            "immediate_effect",
+            "single_rate_focus",
+            "minimum_amounts",
+            "property_type_distinction",
+            "abbreviated_terms"
+          ],
+          "analysisNotes": "Informal quick update message. Uses abbreviated terms (PHL = Private Home Loan). Requires LLM parsing due to unstructured format."
+        },
+        {
+          "id": "uob_rate_sheet_004",
+          "date": "12/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_casual",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "update_with_emoji",
+            "hasCasualTone": true
+          },
+          "rawMessage": "12/06/2025\nRates update again 😂\nDated 12/06\n\n3 years Fixed Flex \nY1-3: 2.40% (Pte >400k / HDB >400k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.35% (Pte >300k / HDB >200k)\nY1-3: 2.32% (Pte >700k / HDB >700k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.38% (Pte >300k / HDB >200k)\nY1-2: 2.35% (Pte >500k / HDB >500k) \nY1-2: 2.32% (Pte >1m / >1m)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.38%  (Pte >500k / HDB >500k)\nY1-2: 2.35%  (Pte >1m / HDB >1m)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.38%  (Pte >400k / HDB >400k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 20,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 10,
+            "propertyTypeSplits": 9,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "casual_tone_with_emoji"
+          ],
+          "analysisNotes": "Rate sheet with casual tone and emoji. Contains 6 package sections with varied tiering structures. Note the 1m tier shows >1m for both Pte and HDB."
+        },
+        {
+          "id": "uob_rate_sheet_005",
+          "date": "10/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": true,
+            "hasPromotional": false,
+            "timeContext": "loan_size_change",
+            "hasChangeIndicators": true
+          },
+          "rawMessage": "10/06/2025\nChange in mini loan size 10/06/2025 (Updated rates at 2.35%)\n\n3 years Fixed Flex \nY1-3: 2.40% (Pte >400k / HDB >400k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.42% (Pte >300k / HDB >200k)\nY1-3: 2.40% (Pte >400k / HDB >400k)\nY1-3: 2.35%  (Pte >500k / HDB >500k) - New\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.42% (Pte >300k / HDB >200k)\nY1-2: 2.35%  (Pte >500k / HDB >500k) - New\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.42%  (Pte >400k / HDB >400k)\nY1-2: 2.40%  (Pte >500k / HDB >500k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.40%  (Pte >400k / HDB >400k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 18,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 9,
+            "propertyTypeSplits": 8,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "changeIndicators": ["New"]
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "new_package_indicators",
+            "loan_size_change_context"
+          ],
+          "analysisNotes": "Rate sheet indicating change in minimum loan sizes with new 500k tier packages. Contains explicit 'New' indicators for added packages."
+        },
+        {
+          "id": "uob_rate_sheet_006",
+          "date": "06/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": true,
+            "hasPromotional": false,
+            "timeContext": "loan_size_change_v2",
+            "hasChangeIndicators": true,
+            "isVersioned": true
+          },
+          "rawMessage": "06/06/2025\nChange in mini loan size 06/06/2025 UOB packages (V2)\n\n3 years Fixed Flex - NEW\nY1-3: 2.40% (Pte >400k / HDB >400k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.42% (Pte >300k / HDB >200k)\nY1-3: 2.40% (Pte >400k / HDB >400k)\nY1-3: 2.38%  (Pte >500k / HDB >500k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.42% (Pte >300k / HDB >200k)\nY1-2: 2.38%  (Pte >500k / HDB >500k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.42%  (Pte >400k / HDB >400k)\nY1-2: 2.40%  (Pte >500k / HDB >500k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.40%  (Pte >400k / HDB >400k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA (Pte >500k / >500k)\nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 18,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 9,
+            "propertyTypeSplits": 8,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "changeIndicators": ["NEW"]
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "new_package_indicators",
+            "versioned_release"
+          ],
+          "analysisNotes": "V2 version of loan size changes with entire 3-year Fixed Flex package marked as NEW. Shows iterative refinements to package structures."
+        },
+        {
+          "id": "uob_rate_sheet_007",
+          "date": "06/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": true,
+            "hasPromotional": false,
+            "timeContext": "package_update",
+            "hasAsymmetricTiers": true
+          },
+          "rawMessage": "06/06/2025\nUpdated UOB packages 06/06/2025:\n\n3 years Fixed Flex - NEW\nY1-3: 2.40% (Pte >500k / HDB >500k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n- Allows 10% partial payment per year\n\n3 years Fixed \nY1-3: 2.42% (Pte >300k / HDB >200k)\nY1-3: 2.40% (Pte >500k / HDB >500k)\nY1-3: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.42% (Pte >300k / HDB >200k)\nY1-2: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.42%  (Pte >600k / HDB >600k)\nY1-2: 2.40%  (Pte >1m / HDB >800k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.40%  (Pte >500k / HDB >500k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in\n\nCompleted 3M SORA (2 years lock in period):\nY1-2: 0.40% + 3M SORA \nY3: 0.50% + 3M SORA \nThereafter: 1% + 3M SORA \n\n- Free conversion after 1 year \n- 50% waiver due to sale within lock in \n- Allow 20% partial payment per year",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 16,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 6,
+            "uniqueRateLines": 8,
+            "propertyTypeSplits": 7,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "changeIndicators": ["NEW"]
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "sora_rates",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "new_package_indicators",
+            "asymmetric_property_tiers"
+          ],
+          "analysisNotes": "Features asymmetric minimum amounts (Pte >1m / HDB >800k). SORA section lacks property type qualifiers. Shows different tiering strategy evolution."
+        },
+        {
+          "id": "uob_rate_sheet_008",
+          "date": "03/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "moderate",
+            "packageCount": "multiple",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "package_update",
+            "hasAsymmetricTiers": true,
+            "isPartialSheet": true
+          },
+          "rawMessage": "03/06/2025\nUpdated UOB packages:\n\n3 years Fixed \nY1-3: 2.42% (Pte >300k / HDB >200k)\nY1-3: 2.40% (Pte >500k / HDB >500k)\nY1-3: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.42% (Pte >300k / HDB >200k)\nY1-2: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.42%  (Pte >600k / HDB >600k)\nY1-2: 2.40%  (Pte >1m / HDB >800k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.40%  (Pte >500k / HDB >500k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 10,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 4,
+            "uniqueRateLines": 5,
+            "propertyTypeSplits": 5,
+            "hasSORAPackages": false,
+            "hasFixedPackages": true
+          },
+          "keyFeatures": [
+            "waiver_due_to_sale",
+            "free_conversion",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "asymmetric_property_tiers",
+            "partial_rate_sheet"
+          ],
+          "analysisNotes": "Partial rate sheet missing 3-year Fixed Flex and SORA sections. Shows asymmetric tiering (Pte >1m / HDB >800k). Smaller update focusing on core fixed packages."
+        },
+        {
+          "id": "uob_rate_sheet_009",
+          "date": "03/06/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "moderate",
+            "packageCount": "multiple",
+            "bankStyle": "uob_standard",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "package_update",
+            "hasAsymmetricTiers": true,
+            "isPartialSheet": true,
+            "isDuplicate": true
+          },
+          "rawMessage": "03/06/2025\nUpdated UOB packages:\n\n3 years Fixed \nY1-3: 2.42% (Pte >300k / HDB >200k)\nY1-3: 2.40% (Pte >500k / HDB >500k)\nY1-3: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 36 months \n- 50% waiver due to sale within lock in \n\n 2 years Fixed \nY1-2: 2.42% (Pte >300k / HDB >200k)\nY1-2: 2.38%  (Pte >1m / HDB >800k)\n\n- Free conversion after 24 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed Flex \nY1-2: 2.42%  (Pte >600k / HDB >600k)\nY1-2: 2.40%  (Pte >1m / HDB >800k)\n\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in\n\n 2 years Fixed Plus \nY1-2: 2.40%  (Pte >500k / HDB >500k)\n\n- Free switch to 0.35% + 3M SORA on Y2\n- 6 months interest commencement date \n- Free conversion after 24 months\n- 50% waiver due to sale within lock in",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 10,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 4,
+            "uniqueRateLines": 5,
+            "propertyTypeSplits": 5,
+            "hasSORAPackages": false,
+            "hasFixedPackages": true
+          },
+          "keyFeatures": [
+            "waiver_due_to_sale",
+            "free_conversion",
+            "property_type_splits",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "asymmetric_property_tiers",
+            "partial_rate_sheet",
+            "duplicate_message"
+          ],
+          "analysisNotes": "Identical to uob_rate_sheet_008. Demonstrates duplicate message handling scenarios and potential banker re-sends on same date."
+        },
+        {
+          "id": "uob_rate_sheet_010",
+          "date": "28/05/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "moderate",
+            "packageCount": "multiple",
+            "bankStyle": "uob_simplified",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "package_update",
+            "hasPropertyTypesMerged": true,
+            "hasVariableConversion": true
+          },
+          "rawMessage": "28/05/2025\nUpdated UOB packages:\n\n3 years Fixed (Min >500k) \nY1-3: 2.45%\n- Free conversion after 12 months \n- Allows 10% partial payment per year within lock in period\n- 50% waiver due to sale within lock in \n\n 3 years Fixed (Min >800k) \nY1-3: 2.40%\n- Free conversion after 24 months \n- Allows 10% partial payment per year within lock in period\n- 50% waiver due to sale within lock in \n\n 2 years Fixed (Min >600k) \nY1-2: 2.45%\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in \n\n 2 years Fixed (Min >1m) \nY1-2: 2.42%\n- Free conversion after 12 months\n- 50% waiver due to sale within lock in",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.95,
+            "expectedPackageCount": 8,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 4,
+            "uniqueRateLines": 4,
+            "propertyTypeSplits": 0,
+            "hasSORAPackages": false,
+            "hasFixedPackages": true,
+            "hasMergedPropertyTypes": true
+          },
+          "keyFeatures": [
+            "partial_payment_allowance",
+            "waiver_due_to_sale",
+            "free_conversion",
+            "minimum_loan_tiers",
+            "lock_in_periods",
+            "merged_property_types",
+            "variable_conversion_periods"
+          ],
+          "analysisNotes": "Simplified format without explicit Pte/HDB splits. Uses generic 'Min >XXXk' suggesting unified rates. Variable conversion periods (12 vs 24 months) based on loan amounts."
+        },
+        {
+          "id": "uob_rate_sheet_011",
+          "date": "23/05/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_comprehensive",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "comprehensive_update",
+            "hasExplicitRefinancing": true,
+            "hasBUCPackages": true,
+            "hasLegalSubsidyInfo": true,
+            "hasAbbreviations": true
+          },
+          "rawMessage": "23/05/2025:\nUpdated packages as of 23/05/2025\n\n(Legal Sub for HDB >250k)  \n(Legal Sub for PTE >450k)\nLegal sub and cash rebates for refinancing only\nFC: Free Conversion\n\n 3yrs Fixed rates:  \n- >100k Pte / >80k HDB: 2.75% (No FC)\n\n- >200k Pte / >200k HDB: 2.48% (FC 36mths)\n  \n- >300k Pte / >300k HDB: 2.40% (FC 36mths / 10% partial payment)\n\n- >500 Pte / >500 HDB: 2.45% (FC 12mths / 10% partial payment)\n\n- >800k Pte / >800k HDB: 2.42% (FC 12mths / 10% partial payment)\n\n- >600k Pte / >500k HDB: 2.42% (FC 24mths / 10% partial payment)\n\n- >800k Pte / >800k HDB: 2.40% (FC 24mths / 10% partial payment)\n\n2yrs Fixed  \n- >100k Pte / 80k HDB: 2.75% (No FC)\n\n- >300k Pte / 200k HDB: 2.42% (FC 24mths)\n\n- >300k Pte / >200k HDB: 2.55% / 2.40% (FC 24mths)\n\n- >600k Pte / >600k HDB: 2.45% (FC 12mths)\n\n- >800k Pte / >800k HDB: 2.40% (FC 24mths)\n\n- >1m Pte / >1m HDB: 2.42% (FC 12mths)\n\n BUC (building under construction >1m: \n- Y1-4: 0.28% + 3M SORA  \n- Thereafter: 0.60% + 3M SORA",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.98,
+            "expectedPackageCount": 26,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 3,
+            "uniqueRateLines": 13,
+            "propertyTypeSplits": 12,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "hasBUCPackages": true,
+            "hasRefinancingFocus": true,
+            "hasLegalSubsidyTiers": true
+          },
+          "keyFeatures": [
+            "explicit_refinancing_only",
+            "legal_subsidy_tiers",
+            "buc_floating_rates",
+            "dual_rates_structure",
+            "asymmetric_property_tiers",
+            "abbreviated_terminology",
+            "comprehensive_coverage",
+            "mixed_rate_types"
+          ],
+          "analysisNotes": "Most comprehensive format with explicit refinancing focus, BUC packages, and legal subsidy information. Shows asymmetric property thresholds and dual rate structures. Strong purpose differentiation."
+        },
+        {
+          "id": "uob_rate_sheet_012",
+          "date": "02/05/2025",
+          "messageType": "structured_rate_sheet",
+          "tags": {
+            "structure": "structured",
+            "content": "rate_sheet",
+            "complexity": "complex",
+            "packageCount": "many",
+            "bankStyle": "uob_comprehensive",
+            "hasNewIndicators": false,
+            "hasPromotional": false,
+            "timeContext": "comprehensive_update",
+            "hasExplicitRefinancing": true,
+            "hasBUCPackages": true,
+            "hasLegalSubsidyInfo": true,
+            "hasFlexPackages": true,
+            "hasDualRates": true
+          },
+          "rawMessage": "02/05/2025\nUpdated packages as of 02/05/2025\n\n(Legal Sub for HDB >250k)  \n(Legal Sub for PTE >450k)\nLegal sub and cash rebates for refinancing only\nFC: Free Conversion\n\n 3yrs Fixed rates:  \n- >100k Pte / >80k HDB: 2.75% (No FC)\n\n- >200k Pte / >200k HDB: 2.55% (FC 36mths)\n  \n- >300k Pte / >300k HDB: 2.48% (FC 36mths)\n\n- >800 Pte / >700 HDB: 2.45% (FC 36mths / 10% partial payment)\n\n 3yrs Fixed Flex  \n- >500k Pte / >500k HDB: 2.50% (FC 12mths / 10% partial payment)\n\n- >800k Pte / >800k HDB: 2.44% (FC 12mths / 10% partial payment)\n\n- >600k Pte / >500k HDB: 2.48% (FC 24mths / 10% partial payment)\n\n- >1m Pte / >1m HDB: 2.42% (FC 24mths / 10% partial payment)\n\n2yrs Fixed Flex  \n- >600k Pte / 600k HDB: 2.50% (FC12)\n\n- >1m Pte / >1m HDB: 2.48% (FC12)\n\n2yrs Fixed rates  \n- >200k Pte / 80k HDB: 2.75% (No FC)\n\n- >300k Pte / >200k HDB: 2.55% (FC 24mths)\n\n- >500k Pte / >300k HDB: Y1: 2.55% / 2.40% (FC24mths)\n\n- >600k Pte / >600k HDB: 2.45% (FC 24mths)\n\n- >800k Pte / >800k HDB: Y1: 2.50% / 2.40% (FC24mths)\n\n BUC (building under construction >1m: \n- Y1-4: 0.28% + 3M SORA  \n- Thereafter: 0.60% + 3M SORA",
+          "expectedResults": {
+            "detectedBank": "UOB",
+            "bankConfidence": 0.98,
+            "expectedPackageCount": 30,
+            "parsingStrategy": "rule_based",
+            "rateSheetSections": 5,
+            "uniqueRateLines": 15,
+            "propertyTypeSplits": 14,
+            "hasSORAPackages": true,
+            "hasFixedPackages": true,
+            "hasBUCPackages": true,
+            "hasFlexPackages": true,
+            "hasDualRateStructure": true
+          },
+          "keyFeatures": [
+            "explicit_refinancing_only",
+            "legal_subsidy_tiers",
+            "buc_floating_rates",
+            "dual_rates_structure",
+            "flex_package_variants",
+            "asymmetric_property_tiers",
+            "year_specific_rates",
+            "mixed_package_types"
+          ],
+          "analysisNotes": "Most complex format with Fixed Flex variants, dual rate structures (Y1: 2.55% / 2.40%), and comprehensive BUC coverage. Shows evolution towards more sophisticated package structures."
+        }
+      ],
+      "patterns": {
+        "commonHeaders": [
+          "Latest updated as of",
+          "Latest updates",
+          "Immediate effect",
+          "Rates update again",
+          "Change in mini loan size",
+          "Updated UOB packages"
+        ],
+        "rateLinePatterns": [
+          "Y1-{number}: {rate}% (Pte >{amount}k / HDB >{amount}k)",
+          "Y1-{number}: {rate}% (HDB >{amount}k)",
+          "Y1-{number}: {rate}% + 3M SORA"
+        ],
+        "featurePatterns": [
+          "- Free conversion after {number} months",
+          "- {percentage}% waiver due to sale",
+          "- Allows {percentage}% partial payment per year",
+          "- Free switch to {rate}% + 3M SORA"
+        ],
+        "changeIndicators": [
+          "- New",
+          "- Reduced",
+          "- NEW"
+        ],
+        "sectionHeaders": [
+          "{number} years Fixed",
+          "{number} years Fixed Flex", 
+          "{number} years Fixed Plus",
+          "Completed 3M SORA"
+        ]
+      },
+      "statistics": {
+        "totalMessages": 14,
+        "dateRange": {
+          "earliest": "02/05/2025",
+          "latest": "12/07/2025"
+        },
+        "messageTypes": {
+          "structured_rate_sheet": 12,
+          "promotional_campaign": 1,
+          "quick_update": 1
+        },
+        "avgPackagesPerRateSheet": 20.3,
+        "commonFeatures": [
+          "waiver_due_to_sale",
+          "free_conversion", 
+          "partial_payment",
+          "property_type_splits",
+          "buc_packages",
+          "explicit_refinancing",
+          "legal_subsidy_info",
+          "asymmetric_tiers",
+          "dual_rate_structures"
+        ]
+      }
+    }
+  },
+  "messageTypeDefinitions": {
+    "structured_rate_sheet": {
+      "description": "Well-formatted rate tables with clear package sections",
+      "characteristics": [
+        "Multiple package sections with headers",
+        "Consistent Y1-X rate format",
+        "Property type splits (Pte/HDB)",
+        "Feature bullets under each section"
+      ],
+      "expectedParsing": "rule_based"
+    },
+    "promotional_campaign": {
+      "description": "Special offers and time-limited promotions", 
+      "characteristics": [
+        "Explicit promotional language",
+        "Time limitations or deadlines",
+        "Special incentives or subsidies",
+        "Terms and conditions mentions"
+      ],
+      "expectedParsing": "promotional_parser"
+    },
+    "quick_update": {
+      "description": "Informal updates or single rate announcements",
+      "characteristics": [
+        "Conversational tone",
+        "Abbreviated terms",
+        "Single rate focus",
+        "Immediate effect timing"
+      ],
+      "expectedParsing": "llm_required"
+    }
+  }
+} 

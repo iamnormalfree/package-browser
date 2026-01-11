@@ -1,0 +1,454 @@
+{
+  "summary": {
+    "totalTests": 18,
+    "totalIssues": 6,
+    "successRate": 88.88888888888889
+  },
+  "bankIssues": {
+    "HSBC": [
+      "May not capture all 6 HSBC features properly"
+    ],
+    "OCBC": [
+      "Condensed format may not standardize rate format properly"
+    ],
+    "Maybank": [
+      "Property tier parsing may not work - no 🎯 patterns detected",
+      "Green loan discount (3bps) detection may fail"
+    ],
+    "SCB": [
+      "Markdown table parsing required but no table format detected",
+      "Markdown table parsing required but no table format detected"
+    ]
+  },
+  "classificationBreakdown": {
+    "rateSheets": 9,
+    "promotional": 2,
+    "quickUpdates": 7
+  },
+  "detailedResults": [
+    {
+      "bank": "DBS",
+      "example": "dbs_rate_sheet_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 61,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 61,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "TA patterns: 8",
+          "FC periods: FC12, FC24, FC36, FC60"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "DBS",
+      "example": "dbs_promotional_001",
+      "classification": {
+        "contentType": "promotional",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 1,
+        "rateBreakdown": {
+          "original": 1,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": true
+      },
+      "bankTest": {
+        "issues": [],
+        "features": []
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "DBS",
+      "example": "dbs_rate_sheet_002",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 61,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 61,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "TA patterns: 8",
+          "FC periods: FC12, FC24, FC36, FC60"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_buc_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 2,
+        "rateBreakdown": {
+          "original": 1,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 1
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Multi-index SORA: 2",
+          "Features detected: 6/6"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_floating_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 16,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 16
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [
+          "May not capture all 6 HSBC features properly"
+        ],
+        "features": [
+          "Features detected: 5/6"
+        ]
+      },
+      "hasIssues": true
+    },
+    {
+      "bank": "HSBC",
+      "example": "hsbc_policy_alert_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Features detected: 0/6"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_technical_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 16,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 3,
+          "dbs": 12,
+          "hsbc": 1
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [
+          "Condensed format may not standardize rate format properly"
+        ],
+        "features": [
+          "Condensed lines: 3"
+        ]
+      },
+      "hasIssues": true
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_stepdown_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 4,
+        "rateBreakdown": {
+          "original": 1,
+          "cimb": 3,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": []
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "OCBC",
+      "example": "ocbc_rate_reduction_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 4,
+        "rateBreakdown": {
+          "original": 1,
+          "cimb": 3,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": []
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "Maybank",
+      "example": "maybank_comprehensive_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Property tiers: 10",
+          "Green loan detected"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "Maybank",
+      "example": "maybank_green_loan_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 1,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 1,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [
+          "Property tier parsing may not work - no 🎯 patterns detected",
+          "Green loan discount (3bps) detection may fail"
+        ],
+        "features": [
+          "Green loan detected"
+        ]
+      },
+      "hasIssues": true
+    },
+    {
+      "bank": "Maybank",
+      "example": "maybank_rate_change_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 4,
+        "rateBreakdown": {
+          "original": 2,
+          "cimb": 2,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Property tiers: 4"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "SCB",
+      "example": "scb_comprehensive_table_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Markdown table rows: 22",
+          "SORA Benchmark detected",
+          "PB tiers: 13"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "SCB",
+      "example": "scb_pmp_rates_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [
+          "Markdown table parsing required but no table format detected"
+        ],
+        "features": []
+      },
+      "hasIssues": true
+    },
+    {
+      "bank": "SCB",
+      "example": "scb_competitive_matching_001",
+      "classification": {
+        "contentType": "quick_update",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [
+          "Markdown table parsing required but no table format detected"
+        ],
+        "features": []
+      },
+      "hasIssues": true
+    },
+    {
+      "bank": "UOB",
+      "example": "uob_rate_sheet_001",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 14,
+        "rateBreakdown": {
+          "original": 13,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 1
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Fixed variants: 3",
+          "Waiver due to sale detected"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "UOB",
+      "example": "uob_promotional_001",
+      "classification": {
+        "contentType": "promotional",
+        "suggestedParser": "llm_required",
+        "totalRateLines": 0,
+        "rateBreakdown": {
+          "original": 0,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 0
+        },
+        "hasPromotional": true
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Legal subsidy detected",
+          "Subsidy tiers: 2"
+        ]
+      },
+      "hasIssues": false
+    },
+    {
+      "bank": "UOB",
+      "example": "uob_rate_sheet_002",
+      "classification": {
+        "contentType": "rate_sheet",
+        "suggestedParser": "rule_based",
+        "totalRateLines": 12,
+        "rateBreakdown": {
+          "original": 11,
+          "cimb": 0,
+          "dbs": 0,
+          "hsbc": 1
+        },
+        "hasPromotional": false
+      },
+      "bankTest": {
+        "issues": [],
+        "features": [
+          "Fixed variants: 3",
+          "Waiver due to sale detected"
+        ]
+      },
+      "hasIssues": false
+    }
+  ]
+}

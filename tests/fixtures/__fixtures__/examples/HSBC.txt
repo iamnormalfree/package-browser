@@ -1,0 +1,91 @@
+--- Example 1: hsbc_buc_001 (11/07/2025) ---
+HSBC BUC Rates
+>$1m loan
+Y1-4: 1/3M SORA + 0.30%
+TA: 1/3M SORA + 0.60%
+
+Free conversion Anytime
+Prepayment Allowed
+Smartmortgage
+100% waiver due to sale
+No lock in
+Complimentary premier upgrade
+
+Can try 0.28% + 1M SORA first 4 years. Subject to approval.
+
+--- Example 2: hsbc_floating_001 (03/07/2025) ---
+HSBC 3/7/2025 RATES
+
+Completed Floating Rates
+Minimum $1 Million
+No Funding Requirement
+
+Y1: 1m/3m SORA + 0.35%
+Y2: 1m/3m SORA + 0.40%
+Y3: 1m/3m SORA + 0.45%
+TA: 1m/3m SORA + 0.80%
+
+Free conversion Anytime
+Prepayment Allowed up to 30% of original loan amt
+Smartmortgage
+100% waiver due to sale (> 1mil)
+Complimentary premier upgrade
+2 years lock in
+
+Completed Floating Rates
+Minimum $1 Million
+With Premier funding $200k
+
+Y1: 1m/3m SORA + 0.30%
+Y2: 1m/3m SORA + 0.35%
+Y3: 1m/3m SORA + 0.40%
+TA: 1m/3m SORA + 0.75%
+
+Free conversion Anytime
+Prepayment Allowed up to 30% of original loan amt
+Smartmortgage
+100% waiver due to sale (> 1mil)
+Complimentary premier upgrade
+2 years lock in
+Enhance Cash Incentive for refi- $3,500
+
+Completed Floating Rates
+$200,000
+With Premier funding $200k
+
+Y1: 1m/3m SORA + 0.40%
+Y2: 1m/3m SORA + 0.40%
+Y3: 1m/3m SORA + 0.40%
+TA: 1m/3m SORA + 0.75%
+
+Free conversion Anytime
+Prepayment Allowed up to 30% of original loan amt
+Smartmortgage
+50% waiver due to sale
+2 years lock in
+
+Completed Floating Rates
+>$600,000
+With Premier funding $200k
+
+Y1: 1m/3m SORA + 0.30%
+Y2: 1m/3m SORA + 0.35%
+Y3: 1m/3m SORA + 0.40%
+TA: 1m/3m SORA + 0.75%
+
+Free conversion Anytime
+Prepayment Allowed up to 30% of original loan amt
+Smartmortgage
+50% waiver due to sale (> 600k)
+100% waiver due to sale (>1mil)
+2 years lock in
+Enhance Cash Incentive for refi - $3,500
+
+No change to $200k tier with no funding rates
+
+--- Example 3: hsbc_policy_alert_001 (01/07/2025) ---
+Hi Business Partner, 1M Comp SORA is 1.7155% as of 1/7/2025.
+
+I'll like to give you a heads up that HSBC will be increasing the spread for SORA pegged packages later this week, and the cut off will be with immediate effect.
+
+If you have existing cases on hand (ie full set of docs) please let me know. However if there are new enquiries, we may not have sufficient time once the new package is announced. Thank you for your support.

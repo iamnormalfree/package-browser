@@ -1,0 +1,116 @@
+--- Example 1: uob_rate_sheet_001 (07/07/2025) ---
+Latest updated as of 07/07/2025
+
+5 years Fixed
+Y1-5: 2.45% (HDB >400k) - New 
+Y1-5: 2.35% (HDB >600k) - New
+
+- Allows 10% partial payment per year
+- 50% waiver due to sale
+
+3 years Fixed Flex 
+Y1-3: 2.30% (Pte >500k / HDB >500k) 
+Y1-3: 2.28% (Pte >1m / HDB >1m)
+
+- Free conversion after 12 months
+- 50% waiver due to sale within lock in
+- Allows 10% partial payment per year
+
+3 years Fixed 
+Y1-3: 2.28% (Pte >300k / HDB >200k) 
+Y1-3: 2.24% (Pte >500k / HDB >500k)
+
+- Free conversion after 36 months 
+- 50% waiver due to sale within lock in 
+
+ 2 years Fixed 
+Y1-2: 2.38% (Pte >300k / HDB >200k)
+
+- Free conversion after 24 months
+- 50% waiver due to sale within lock in 
+
+ 2 years Fixed Flex 
+Y1-2: 2.30%  (Pte >400k / HDB >400k) 
+Y1-3: 2.25% (Pte >1m / HDB >1m)
+
+- Free conversion after 12 months
+- 50% waiver due to sale within lock in
+
+ 2 years Fixed Plus 
+Y1-3: 2.28% (Pte >400k / HDB >400k) 
+Y1-3: 2.25% (Pte >1m / HDB >1m)
+
+- Free switch to 0.35% + 3M SORA on Y2
+- 6 months interest commencement date 
+- Free conversion after 24 months
+- 50% waiver due to sale within lock in
+
+Completed 3M SORA (2 years lock in period):
+Y1-2: 0.40% + 3M SORA (Pte >500k / >500k)
+Y3: 0.50% + 3M SORA 
+Thereafter: 1% + 3M SORA 
+
+- Free conversion after 1 year 
+- 50% waiver due to sale within lock in 
+- Allow 20% partial payment per year
+
+--- Example 2: uob_promotional_001 (12/07/2025) ---
+12/07/2025
+UOB "Boosted Legal Subsidy" promo until 26 July 2025, for building under construction :
+
+- >$500,000 home loan: $2,000 legal subsidy
+- >$1 million home loan: $2,500 legal subsidy
+
+ 3 year clawback period applies and must be nett of purchase price 
+
+Terms and conditions apply
+
+--- Example 3: uob_rate_sheet_002 (04/07/2025) ---
+04/07/2025
+Latest updated as of 04/07/2025
+
+3 years Fixed Flex 
+Y1-3: 2.30% (Pte >500k / HDB >500k) 
+Y1-3: 2.28% (Pte >1m / HDB >1m)
+
+- Free conversion after 12 months
+- 50% waiver due to sale within lock in
+- Allows 10% partial payment per year
+
+3 years Fixed 
+Y1-3: 2.28% (Pte >300k / HDB >200k) - Reduced
+Y1-3: 2.24% (Pte >500k / HDB >500k) - Reduced
+
+- Free conversion after 36 months 
+- 50% waiver due to sale within lock in 
+
+ 2 years Fixed 
+Y1-2: 2.38% (Pte >300k / HDB >200k)
+
+- Free conversion after 24 months
+- 50% waiver due to sale within lock in 
+
+ 2 years Fixed Flex 
+Y1-2: 2.30%  (Pte >400k / HDB >400k) - Reduced
+Y1-3: 2.25% (Pte >1m / HDB >1m) - New
+
+- Free conversion after 12 months
+- 50% waiver due to sale within lock in
+
+ 2 years Fixed Plus 
+Y1-3: 2.28% (Pte >400k / HDB >400k) - Reduced
+Y1-3: 2.25% (Pte >1m / HDB >1m) - New
+
+- Free switch to 0.35% + 3M SORA on Y2
+- 6 months interest commencement date 
+- Free conversion after 24 months
+- 50% waiver due to sale within lock in
+
+Completed 3M SORA (2 years lock in period):
+Y1-2: 0.40% + 3M SORA (Pte >500k / >500k)
+Y3: 0.50% + 3M SORA 
+Thereafter: 1% + 3M SORA 
+
+- Free conversion after 1 year 
+- 50% waiver due to sale within lock in 
+- Allow 20% partial payment per year

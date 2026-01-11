@@ -1,0 +1,15 @@
+{
+  "exportDate": "2025-07-19T00:15:49.840Z",
+  "totalExamples": 12,
+  "stats": {
+    "totalExamples": 28,
+    "successfulParses": 12,
+    "failedParses": 16,
+    "outputExamples": 12,
+    "bankBreakdown": {
+      "UOB": 9,
+      "OCBC": 3
+    }
+  },
+  "schema": "ParsedPackageCandidate format with detectedBank, confidence, and packages array"
+}

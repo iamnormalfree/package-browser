@@ -1,0 +1,74 @@
+# Mortgage Rate Crawler - Application Settings
+
+application:
+  name: "Singapore Mortgage Rate Crawler"
+  version: "1.0.0"
+  description: "Automated mortgage rate scraping from 7 Singapore banks"
+
+crawling:
+  max_workers: 2
+  rate_limit_delay_seconds: 5
+  request_timeout_seconds: 60
+  max_retries: 3
+  exponential_backoff_base: 2
+  exponential_backoff_max_seconds: 30
+
+cache:
+  enabled: true
+  ttl_days: 14
+  max_size_mb: 100
+  cleanup_on_startup: false
+
+database:
+  retention_days: 90
+  auto_vacuum: true
+  checkpoint_interval_minutes: 60
+
+change_detection:
+  hash_algorithm: "sha256"
+  detect_new: true
+  detect_modified: true
+  detect_removed: true
+  significance_thresholds:
+    major_rate_change_percent: 0.20  # 0.20% = 20 bps
+    minor_rate_change_percent: 0.10  # 0.10% = 10 bps
+
+alerts:
+  enabled: true
+  on_rate_change: true
+  on_new_package: true
+  on_removed_package: true
+  on_scraping_failure: true
+  on_major_change_only: false
+
+logging:
+  level: "INFO"
+  format: "json"
+  include_timestamp: true
+  include_caller: true
+  rotation:
+    enabled: true
+    max_bytes: 10485760  # 10 MB
+    backup_count: 5
+
+export:
+  json:
+    enabled: true
+    pretty_print: true
+    include_metadata: true
+    include_indexes: true
+  changelog:
+    enabled: true
+    format: "jsonl"
+    include_field_diffs: true
+
+validation:
+  strict_mode: true
+  min_packages_per_bank: 5
+  max_packages_per_bank: 100
+  rate_range:
+    min_percent: 0.5
+    max_percent: 10.0
+  lock_in_range:
+    min_months: 6
+    max_months: 60

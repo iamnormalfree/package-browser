@@ -1,0 +1,60 @@
+--- Example 1: scb_comprehensive_table_001 (10/07/2025) ---
+10/07/[redacted number]/07/2025 - Given in PDF format
+## Residential Properties (Completed)
+
+### SORA Benchmark – 1M or 3M Compounded SORA# [2 Years Lock in]
+
+| Loan Size | 1st Year | 2nd Year | 3rd Year | 4th Year | Thereafter |
+|---|---|---|---|---|---|
+| Minimum $100,000 | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% |
+| $500,000 (PB) | SORA Benchmark + 0.60% | SORA Benchmark + 0.60% | SORA Benchmark + 0.65% | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% |
+| $700,000 (PB) | SORA Benchmark + 0.50% | SORA Benchmark + 0.50% | SORA Benchmark + 0.55% | SORA Benchmark + 1.00% | SORA Benchmark + 1.00% |
+| $1,000,000 (PB) | SORA Benchmark + 0.35% | SORA Benchmark + 0.45% | SORA Benchmark + 0.45% | SORA Benchmark + 0.60% | SORA Benchmark + 0.60% |
+| $1,500,000 (PB) | SORA Benchmark + 0.30% | SORA Benchmark + 0.35% | SORA Benchmark + 0.40% | SORA Benchmark + 0.60% | SORA Benchmark + 0.60% |
+
+**Free conversion:** One time after 24 months or one time after 12 months
+
+### 2 Years Fixed [2 Years Lock In]
+
+| Loan Size | 1st Year | 2nd Year | 3rd Year | 4th Year | Thereafter |
+|---|---|---|---|---|---|
+| Minimum $100,000 | 3.50% Fixed | 3.50% Fixed | 3M Compounded SORA + 1.00% | 3M Compounded SORA + 1.00% | 3M Compounded SORA + 1.00% |
+| $300,000 (PB) | 2.50% Fixed | 2.50% Fixed | 3M Compounded SORA + 0.65% | 3M Compounded SORA + 0.70% | 3M Compounded SORA + 1.00% |
+| $500,000 (PB) | 2.30% Fixed | 2.30% Fixed | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 0.60% | 3M Compounded SORA + 1.00% |
+| $700,000 (PB) | 2.20% Fixed | 2.20% Fixed | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 1.00% |
+| $1,000,000 (PB) | 2.06% Fixed | 2.06% Fixed | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 0.60% | 3M Compounded SORA + 1.00% |
+| $1,500,000 (PB) | 2.00% Fixed | 2.00% Fixed | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 0.55% | 3M Compounded SORA + 1.00% |
+
+**Free conversion:** One time after 24 months or one time after 12 months
+
+## Residential Properties (Buildings Under Construction)
+
+### SORA Benchmark – 1M or 3M Compounded SORA [No Lock In]
+
+| Loan Size | 1st Year | 2nd Year | 3rd Year | 4th Year | Thereafter |
+|---|---|---|---|---|---|
+| Minimum $100,000 | SORA Benchmark + 0.80% | SORA Benchmark + 0.80% | SORA Benchmark + 0.80% | SORA Benchmark + 0.80% | SORA Benchmark + 1.00% |
+| $500,000 (PB) | SORA Benchmark + 0.50% | SORA Benchmark + 0.50% | SORA Benchmark + 0.50% | SORA Benchmark + 0.50% | SORA Benchmark + 0.80% |
+| $700,000 (PB) | SORA Benchmark + 0.38% | SORA Benchmark + 0.38% | SORA Benchmark + 0.38% | SORA Benchmark + 0.38% | SORA Benchmark + 0.80% |
+| $1,000,000 (PB) | SORA Benchmark + 0.35% | SORA Benchmark + 0.45% | SORA Benchmark + 0.45% | SORA Benchmark + 0.60% | SORA Benchmark + 0.60% |
+| $1,500,000 (PB) | SORA Benchmark + 0.30% | SORA Benchmark + 0.35% | SORA Benchmark + 0.40% | SORA Benchmark + 0.60% | SORA Benchmark + 0.60% |
+
+--- Example 2: scb_pmp_rates_001 (22/05/2025) ---
+New rates
+500k - 2.32% fixed 2 years with free conversion after 24 months
+
+500k - 2.30% fixed 2 years with free conversion after 24 months (PMP fresh funds 200k)
+12m free conversion for 600k loan size and above
+
+1M - 2.28% fixed 2 years with  free conversion after 12 months (PMP fresh funds 200k)
+
+1M - 2.30% fixed 2 years with free conversion after 12 months
+
+PMP means client will need to maintain fresh funds $200k for 6months
+
+--- Example 3: scb_competitive_matching_001 (20/05/2025) ---
+We will match Maybank $1m two years fixed 2.30% FC12
+
+$500k two years fixed 2.32% FC24
+
+Those LO not signed yet i will amend accordingly

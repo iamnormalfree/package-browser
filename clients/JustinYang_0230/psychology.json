@@ -1,0 +1,104 @@
+{
+  "primaryDriver": "Price-Driven",
+  "confidence": 7,
+  "confidenceReason": "Clear rate awareness, proactive about better rates, mentioned 'interest rates are better now'",
+  "driverEvidence": [
+    "Client: 'heard the interest rates are better now!' - Rate-conscious behavior",
+    "Banker highlights SORA trending down (addressing price sensitivity)",
+    "Proactive follow-up on refinancing opportunities"
+  ],
+  "secondaryTraits": {
+    "relationshipOriented": {
+      "score": 6,
+      "evidence": [
+        "Banker remembers previous repricing details",
+        "Established relationship (previous mortgage with banker)",
+        "Comfortable conversational tone"
+      ]
+    },
+    "riskTolerance": {
+      "score": 6,
+      "level": "Medium",
+      "evidence": [
+        "Currently on SORA-based product (comfortable with variable rates)",
+        "Previously chose repricing package (flexible option)",
+        "Willing to consider market timing (not rushing)"
+      ]
+    },
+    "decisionSpeed": {
+      "score": 6,
+      "level": "Moderate",
+      "evidence": [
+        "Responds within minutes when asked for info",
+        "Refinancing window is Dec 2025 (not urgent, planning ahead)",
+        "Proactive but not rushing decision"
+      ]
+    },
+    "trustLevel": {
+      "score": 8,
+      "level": "High",
+      "evidence": [
+        "Shares detailed financial info readily (loan balance, maturity date)",
+        "No hesitation when asked for documents",
+        "Cooperative: 'sure let me check', 'yes please!'",
+        "No defensive questions about banker credentials"
+      ]
+    }
+  },
+  "communicationStyle": {
+    "responseTime": "Fast (within minutes)",
+    "tone": "Friendly, cooperative",
+    "informationSharing": "Open (shares financial details readily)",
+    "questioningStyle": "Minimal questions, trusts banker guidance",
+    "decisionMakingApproach": "Collaborative, defers to expert"
+  },
+  "objections": {
+    "detected": [],
+    "potential": [
+      "May want to compare with other brokers (price-driven clients often do)",
+      "Timing uncertainty (refinance now vs wait closer to Feb 2026)",
+      "Current bank loyalty (may prefer to renegotiate vs switch)"
+    ]
+  },
+  "buyingSignals": {
+    "positive": [
+      "Proactive outreach (client initiated contact)",
+      "Fast information sharing (provided loan details immediately)",
+      "Engagement with rate discussion (interested in market conditions)",
+      "'yes please!' - enthusiastic about receiving options"
+    ],
+    "neutral": [
+      "No urgency pressure (refinancing window months away)",
+      "Awaiting banker's analysis before committing"
+    ],
+    "negative": []
+  },
+  "recommendedApproach": {
+    "closingStrategy": "Consultative with price emphasis",
+    "keyMessages": [
+      "Lead with rate comparison (show savings vs current package)",
+      "Emphasize market timing (rates trending down, act before repricing ends)",
+      "Provide multiple options (respect moderate decision speed)",
+      "Highlight total cost, not just rate (educate on comprehensive savings)"
+    ],
+    "thingsToAvoid": [
+      "Rushing decision (client has time until Dec)",
+      "Over-selling relationship (already has trust)",
+      "Ignoring current bank option (may want to renegotiate)"
+    ],
+    "nextSteps": [
+      "Banker preparing options (in progress)",
+      "Send comprehensive rate comparison by end of week",
+      "Include 2-3 top packages with pros/cons",
+      "Schedule follow-up call to discuss (build relationship further)"
+    ]
+  },
+  "analysisMetadata": {
+    "messagesAnalyzed": 12,
+    "dateRange": "2025-10-09 (single day conversation)",
+    "analysisDate": "2025-10-09",
+    "conversationStage": "Information Gathering",
+    "readinessToClose": "Low (30%) - Early stage, awaiting analysis",
+    "estimatedCloseTimeline": "4-8 weeks (Dec 2025 optimal)"
+  }
+}

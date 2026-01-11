@@ -1,0 +1,294 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://packagesbrowser.app/schemas/parsingRules.schema.json",
+  "title": "Parsing Rules Configuration",
+  "description": "Schema for validating rule-based parsing patterns and rules",
+  "type": "object",
+  "required": [
+    "headerPatterns",
+    "ratePatterns",
+    "propertyTypePatterns",
+    "minimumLoanPatterns"
+  ],
+  "properties": {
+    "headerPatterns": {
+      "type": "array",
+      "description": "Patterns for identifying package headers",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "description",
+          "example"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 300
+          },
+          "example": {
+            "type": "string",
+            "description": "Example text that matches this pattern",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Priority of this pattern (optional)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "flags": {
+            "type": "string",
+            "description": "Regex flags (optional)",
+            "pattern": "^[gimsuxy]*$"
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "ratePatterns": {
+      "type": "array",
+      "description": "Patterns for identifying interest rates",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "type",
+          "description",
+          "example"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for rate matching",
+            "minLength": 3,
+            "maxLength": 200
+          },
+          "type": {
+            "type": "string",
+            "description": "Type of rate this pattern matches",
+            "enum": ["fixed", "floating", "hybrid", "promotional", "sora", "board_rate"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 300
+          },
+          "example": {
+            "type": "string",
+            "description": "Example text that matches this pattern",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "extractionGroups": {
+            "type": "object",
+            "description": "Named capture groups for data extraction (optional)",
+            "patternProperties": {
+              "^[a-zA-Z][a-zA-Z0-9_]*$": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              }
+            },
+            "additionalProperties": false
+          },
+          "priority": {
+            "type": "integer",
+            "description": "Priority of this pattern (optional)",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 100
+    },
+    "propertyTypePatterns": {
+      "type": "array",
+      "description": "Patterns for identifying property types",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "propertyType",
+          "description"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for property type matching",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "propertyType": {
+            "type": "string",
+            "description": "Property type this pattern identifies",
+            "enum": ["HDB", "Private", "EC", "Landed", "Condo", "Apartment"]
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "aliases": {
+            "type": "array",
+            "description": "Alternative names for this property type (optional)",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 50
+            },
+            "maxItems": 10
+          },
+          "caseSensitive": {
+            "type": "boolean",
+            "description": "Whether pattern matching is case sensitive",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 30
+    },
+    "minimumLoanPatterns": {
+      "type": "array",
+      "description": "Patterns for identifying minimum loan amounts",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "description",
+          "example"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for minimum loan matching",
+            "minLength": 3,
+            "maxLength": 150
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "example": {
+            "type": "string",
+            "description": "Example text that matches this pattern",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "unit": {
+            "type": "string",
+            "description": "Default unit if not specified in text (optional)",
+            "enum": ["k", "m", "thousand", "million"]
+          },
+          "multiplier": {
+            "type": "integer",
+            "description": "Multiplier for unit conversion (optional)",
+            "minimum": 1,
+            "maximum": 1000000000
+          }
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "maxItems": 20
+    },
+    "termPatterns": {
+      "type": "array",
+      "description": "Patterns for identifying loan terms and periods (optional)",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "description",
+          "example"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for term matching",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "example": {
+            "type": "string",
+            "description": "Example text that matches this pattern",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "termType": {
+            "type": "string",
+            "description": "Type of term this pattern identifies",
+            "enum": ["year", "lock_in", "promotional", "thereafter"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 30
+    },
+    "featurePatterns": {
+      "type": "array",
+      "description": "Patterns for identifying package features (optional)",
+      "items": {
+        "type": "object",
+        "required": [
+          "pattern",
+          "feature",
+          "description"
+        ],
+        "properties": {
+          "pattern": {
+            "type": "string",
+            "description": "Regular expression pattern for feature matching",
+            "minLength": 3,
+            "maxLength": 150
+          },
+          "feature": {
+            "type": "string",
+            "description": "Feature name this pattern identifies",
+            "minLength": 3,
+            "maxLength": 100
+          },
+          "description": {
+            "type": "string",
+            "description": "Human-readable description of the pattern",
+            "minLength": 5,
+            "maxLength": 200
+          },
+          "category": {
+            "type": "string",
+            "description": "Category of feature (optional)",
+            "enum": ["legal", "processing", "payment", "conversion", "waiver"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "maxItems": 50
+    }
+  },
+  "additionalProperties": false
+} 

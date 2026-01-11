@@ -1,0 +1,253 @@
+================================================================================
+MORTGAGE RATE CRAWLER - TESTING SUMMARY
+Date: October 11, 2025
+Test Duration: ~10 minutes
+Credits Used: 3 Firecrawl API credits
+================================================================================
+
+TASK COMPLETION STATUS
+================================================================================
+
+[X] 1. Verify Setup
+    - Result: Setup verified, Firecrawl working
+    - Issue: Parser format mismatch discovered
+
+[X] 2. Test Single Bank (OCBC)
+    - Result: Content fetched successfully
+    - Issue: 0 packages extracted (format mismatch)
+
+[X] 3. Verify Outputs  
+    - Result: All files created correctly
+    - Data: Empty (0 packages)
+
+[X] 4. Run Full Crawler Test
+    - Result: All 3 banks tested
+    - Issue: All failed extraction (0 packages)
+
+[X] 5. Test Export Functionality
+    - Result: JSON exports created
+    - Data: Valid but empty
+
+================================================================================
+OVERALL ASSESSMENT: NEEDS FIXES
+================================================================================
+
+INFRASTRUCTURE:      WORKING ✓
+  - Firecrawl API:   WORKING ✓
+  - Database:        WORKING ✓
+  - Logging:         WORKING ✓
+  - Exports:         WORKING ✓
+
+DATA EXTRACTION:     BROKEN ✗
+  - OCBC Parser:     FAILED (format mismatch)
+  - DBS Parser:      FAILED (PDF redirect)
+  - HSBC Parser:     FAILED (format unknown)
+  - Cache Fallback:  BROKEN (async bug)
+
+================================================================================
+TEST RESULTS BY BANK
+================================================================================
+
+BANK: OCBC
+  Firecrawl Status:      SUCCESS
+  Content Fetched:       16.5 KB markdown
+  Fetch Time:            8.4 seconds
+  Packages Extracted:    0
+  Status:                FAILED
+  Issue:                 Parser expects table format, got narrative text
+  
+BANK: HSBC  
+  Firecrawl Status:      SUCCESS
+  Content Fetched:       ~7 KB
+  Fetch Time:            7.1 seconds
+  Packages Extracted:    0
+  Status:                FAILED
+  Issue:                 Format mismatch (unknown)
+
+BANK: DBS
+  Firecrawl Status:      SUCCESS  
+  Content Fetched:       3.2 KB HTML
+  Fetch Time:            4.8 seconds
+  Packages Extracted:    0
+  Status:                FAILED
+  Issue:                 PDF URL redirecting to homepage
+
+TOTALS:
+  Banks Tested:          3/3
+  Firecrawl Success:     100% (3/3)
+  Extraction Success:    0% (0/3)
+  Total Packages:        0
+  Credits Used:          3
+
+================================================================================
+FILES CREATED
+================================================================================
+
+[✓] data/rates.db (64 KB)
+    - Schema: packages, changes, snapshots tables
+    - Records: 0
+
+[✓] data/rates_latest.json (163 bytes)
+    - Valid JSON structure
+    - Empty data
+
+[✓] data/rates_comparison.json (149 bytes)  
+    - Valid JSON structure
+    - Empty data
+
+[✓] logs/crawler.log (15 KB)
+    - Structured JSON logging
+    - Complete error traces
+
+[✓] data/cache/ (directory)
+    - Empty (no successful extractions to cache)
+
+================================================================================
+CRITICAL ISSUES IDENTIFIED
+================================================================================
+
+ISSUE #1: Parser Format Mismatch (HIGH PRIORITY)
+  Severity:    HIGH
+  Impact:      All banks failing
+  Problem:     Scrapers expect formats that don't match reality
+  Fix Time:    1-2 hours
+  
+  Details:
+  - OCBC: Expects pipe-delimited tables, gets narrative text
+  - DBS: PDF returning HTML homepage instead
+  - HSBC: Unknown format incompatibility
+
+ISSUE #2: Async Cache Loading Bug (MEDIUM PRIORITY)
+  Severity:    MEDIUM
+  Impact:      Cache fallback broken
+  Problem:     Non-async function being awaited
+  Fix Time:    5 minutes
+  
+  Location:    src/scrapers/base.py line 132
+  Error:       "object NoneType can't be used in 'await' expression"
+
+ISSUE #3: PDF Handling (MEDIUM PRIORITY)
+  Severity:    MEDIUM
+  Impact:      DBS data unavailable  
+  Problem:     PDF URL not working correctly
+  Fix Time:    15-30 minutes
+
+================================================================================
+ERROR MESSAGES CAPTURED
+================================================================================
+
+All Banks:
+  "packages_count": 0
+  "All strategies failed for [BANK]"
+  "strategy": "cache", "error": "object NoneType can't be used in 'await'"
+
+OCBC Sample Content (extracted but not parsed):
+  "Year 1: 1M COMPOUNDED SORA + 0.98%"
+  "Year 2: 1M COMPOUNDED SORA + 0.98%"
+  "Thereafter: 1M COMPOUNDED SORA + 1.40%"
+
+DBS Issue:
+  Expected: PDF content
+  Received: HTML navigation menu/homepage
+
+================================================================================
+RECOMMENDATIONS
+================================================================================
+
+IMMEDIATE (Priority 1):
+  
+  1. Fix async cache bug in base.py (5 min)
+     Change: def _load_from_cache(self)
+     To:     async def _load_from_cache(self)
+
+  2. Debug actual content formats (30 min)
+     - Save markdown for each bank
+     - Analyze structure
+     - Update parser patterns
+
+  3. Verify bank URLs (15 min)
+     - Test URLs in browser
+     - Find working DBS rate page
+     - Update config if needed
+
+SHORT TERM (Priority 2):
+
+  4. Rewrite parsers for actual formats
+     - OCBC: Handle narrative text
+     - DBS: Find non-PDF source or fix PDF handling
+     - HSBC: Analyze and fix format
+
+  5. Add fallback strategies
+     - LLM-based extraction
+     - Multiple format detectors
+     - Better error handling
+
+LONG TERM (Priority 3):
+
+  6. Enhanced monitoring
+     - Alert on 0 packages
+     - Track success rates
+     - API credit tracking
+
+  7. Testing framework
+     - Fixtures for each bank
+     - Regression tests
+     - Format validation
+
+================================================================================
+CONCLUSION
+================================================================================
+
+STATUS: Infrastructure Working, Parsers Need Fixes
+
+GOOD NEWS:
+  ✓ Firecrawl integration is solid
+  ✓ Database schema correct
+  ✓ Logging comprehensive
+  ✓ Export functionality works
+  ✓ API calls successful (100% success rate)
+
+BAD NEWS:
+  ✗ Zero packages extracted from any bank
+  ✗ Parser assumptions don't match reality
+  ✗ Cache fallback has async bug
+  ✗ DBS PDF handling broken
+
+EFFORT REQUIRED:
+  Quick Fixes:    5 minutes (async bug)
+  Parser Updates: 1-2 hours (all 3 banks)
+  Testing:        30 minutes
+  
+  TOTAL:          ~3 hours to get working
+
+RECOMMENDATION:
+  The crawler framework is well-built and production-ready from an 
+  infrastructure perspective. However, it needs parser logic updates
+  to handle the actual format of bank websites.
+  
+  With targeted fixes (especially the async bug and parser patterns),
+  this system should be fully functional. The architecture supports
+  easy updates and the logging will help debug any remaining issues.
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+1. Fix async bug (immediate)
+2. Capture actual markdown from all banks
+3. Analyze real content structure
+4. Update parser patterns
+5. Re-test with fixes
+6. Iterate until at least 1 bank succeeds
+
+EXPECTED TIMELINE: 3-4 hours to working state
+
+================================================================================
+END OF REPORT
+================================================================================
+
+For detailed technical analysis, see: TEST_REPORT.md
+For debug files, see: debug_ocbc_markdown.txt, debug_dbs_markdown.txt
+
+Report generated: 2025-10-11 10:49
+Tester: Claude Code (Test Automation Agent)
